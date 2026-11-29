@@ -9,6 +9,7 @@ const { Updater, wowDirFrom } = require('../core/updater');
 const { parseConfigEntries, configRawUrl } = require('../core/state');
 const { HttpClient } = require('../core/http');
 const { loadCatalog } = require('../core/catalog');
+const { checkAppUpdate } = require('../core/appupdate');
 const bundledCatalog = require('../catalog/addons.json');
 
 const REPO_URL = 'https://github.com/Tntdruid/AddOn-Update-Tool-335a';
@@ -93,7 +94,7 @@ function handle(channel, fn) {
 function registerIpc() {
   handle('settings:get', async () => ({ ...settings.view(), version: APP_VERSION, repoUrl: REPO_URL }));
   handle('settings:set', async (patch) => {
-    for (const k of ['autoCheck', 'closeOnLaunch']) if (k in patch) settings.data[k] = Boolean(patch[k]);
+    for (const k of ['autoCheck', 'closeOnLaunch', 'checkAppUpdates']) if (k in patch) settings.data[k] = Boolean(patch[k]);
     await settings.save();
     return settings.view();
   });
@@ -158,6 +159,27 @@ function registerIpc() {
   });
   handle('addons:branches', async (id) => (await getUpdater()).branches(id));
   handle('addons:changes', async (id) => (await getUpdater()).changes(id));
+  // App updates: ask GitHub Releases whether a newer version of this app exists.
+  handle('app:checkUpdate', async (manual) => {
+    if (!manual && settings.data.checkAppUpdates === false) return null;
+    const r = await checkAppUpdate(new HttpClient({ tokens: settings.tokens() }), APP_VERSION);
+    const skipped = !manual && r.available && settings.data.skipVersion === r.latest;
+    if (r.available) log(`AddOn Update Tool v${r.latest} is available (you have v${APP_VERSION})`);
+    else if (manual) log(`AddOn Update Tool v${APP_VERSION} is the latest version`);
+    return { ...r, skipped };
+  });
+  handle('app:skipVersion', async (version) => {
+    settings.data.skipVersion = version ? String(version) : null;
+    await settings.save();
+    return settings.view();
+  });
+  handle('addons:repair', async () => {
+    const u = await getUpdater();
+    return u.repair((done, total, r) => {
+      if (r.error) log(`Could not check ${r.id}: ${r.error}`, 'warn');
+      else if (!r.repaired) log(`[${done}/${total}] ${r.id} is complete`);
+    });
+  });
   handle('addons:installDep', async (name) => {
     const r = await (await getUpdater()).installDependency(name);
     log(`Installed dependency ${name}`);

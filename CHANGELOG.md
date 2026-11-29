@@ -11,6 +11,16 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ---
 
+## [0.5.0] — 2026-11-29
+
+> **Keeps itself in shape.** The app tells you when a new version is out, and quietly restores files that older versions left out of your addons.
+
+### ✨ New
+- **App update notice.** At startup the app checks GitHub Releases for a newer version of itself. If there is one, a banner shows it with *What's new* (the release notes), *Download* (fetches the new portable exe) and *Skip this version*. *Settings → About* has a *Check for updates* button, and *Settings → Behaviour* can turn the check off.
+- **Automatic repair of older installs.** At startup the app checks, once, the addons installed by earlier versions. It compares them with the same commit, so nothing is upgraded silently, and restores files they are missing, such as the textures and fonts in `Images/` or `Media/` that versions before 0.4.1 left out. Only incomplete addons are reinstalled (with a backup), and a message lists them. Later starts skip the check. If you're offline, it is retried next time.
+
+---
+
 ## [0.4.1] — 2026-11-29
 
 > **Nothing left behind.** Addons keep their textures, fonts and sounds from `Images/` and `Media/` folders, and AzerothQuest joins the catalog.
@@ -109,7 +119,8 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 ### 🧰 For contributors
 - GitHub Actions run the tests on every push and build a portable `.exe` release for every `v*` tag.
 
-[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.2.0...v0.3.0

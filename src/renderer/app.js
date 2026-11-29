@@ -201,8 +201,9 @@ function renderSettings() {
   const has = (h) => s.tokenHosts.includes(h);
   $('#view-settings').innerHTML = `<div class="settings">
     <h3>About</h3>
-    <p>AddOn Update Tool 3.3.5a · v${esc(s.version || '')}</p>
-    <div class="inline"><button class="btn" data-act="open" data-url="${esc(s.repoUrl)}">GitHub repository</button>
+    <p>AddOn Update Tool 3.3.5a · v${esc(s.version || '')} <span id="appUpdateStatus" class="sub">${esc(appUpdateStatusText())}</span></p>
+    <div class="inline"><button class="btn" data-act="app-check">Check for updates</button>
+      <button class="btn ghost" data-act="open" data-url="${esc(s.repoUrl)}">GitHub repository</button>
       <button class="btn ghost" data-act="open" data-url="${esc(s.repoUrl)}/releases">Releases</button>
       <button class="btn ghost" data-act="open" data-url="${esc(s.repoUrl)}/issues">Report a problem</button></div>
     <h3>WoW folder</h3>
@@ -214,6 +215,7 @@ function renderSettings() {
     <h3>Behaviour</h3>
     <label class="check"><input type="checkbox" data-setting="autoCheck" ${s.autoCheck ? 'checked' : ''} /> Check for updates on start</label>
     <label class="check"><input type="checkbox" data-setting="closeOnLaunch" ${s.closeOnLaunch ? 'checked' : ''} /> Close this app when starting WoW</label>
+    <label class="check"><input type="checkbox" data-setting="checkAppUpdates" ${s.checkAppUpdates ? 'checked' : ''} /> Check for new versions of this app on start</label>
     <h3>Access tokens</h3>
     <p>Optional. Without a token GitHub allows 60 API requests/hour (update checks are cached, so this is usually enough). A token with no scopes raises it to 5000 and allows private repos. Tokens are encrypted with Windows DPAPI.</p>
     ${['github.com', 'gitlab.com', 'codeberg.org']
@@ -690,9 +692,133 @@ api.onLog((entry) => {
   if (state.importing && progress && $('#importCount')) $('#importCount').textContent = `Installing ${progress[1]} of ${progress[2]}…`;
 });
 
+/**
+ * After an app update that fixes the install logic, quietly check addons
+ * installed by the older logic and restore any files they are missing.
+ * It is a no-op once everything has been checked.
+ */
+async function repairOldInstalls() {
+  try {
+    const r = await call(api.repair);
+    const fixed = r.filter((x) => x.repaired);
+    if (fixed.length) {
+      toast(`Restored missing files in ${fixed.length} addon${fixed.length === 1 ? '' : 's'}: ${fixed.map((x) => x.id.split('/').pop()).join(', ')}`);
+      await refresh();
+    }
+  } catch {
+    /* offline: retried on next start */
+  }
+}
+
+/* ---------- app updates ---------- */
+
+function appUpdateStatusText() {
+  const u = state.appUpdate;
+  if (!u) return '';
+  if (u.error) return `· couldn't check: ${u.error}`;
+  return u.available ? `· v${u.latest} is available` : '· up to date';
+}
+
+/** Minimal, safe Markdown → HTML for release notes (escapes first, then formats). */
+function notesHtml(md) {
+  const inline = (s) =>
+    esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (m, t, u) => `<a data-act="open" data-url="${u}">${t}</a>`)
+      .replace(/(^|\s)\*([^*]+)\*(?=\s|[.,;:!?)]|$)/g, '$1<i>$2</i>');
+  const out = [];
+  let list = false;
+  for (const raw of String(md).replace(/\r\n/g, '\n').split('\n')) {
+    const line = raw.replace(/<img\b[^>]*>/gi, '').replace(/<[^>]+>/g, '').trimEnd();
+    const item = /^\s*[-*]\s+(.*)$/.exec(line);
+    if (!item && list) {
+      out.push('</ul>');
+      list = false;
+    }
+    if (item) {
+      if (!list) out.push('<ul>');
+      list = true;
+      out.push(`<li>${inline(item[1])}</li>`);
+    } else if (/^#{1,6}\s/.test(line)) out.push(`<h4>${inline(line.replace(/^#+\s*/, ''))}</h4>`);
+    else if (/^>\s?/.test(line)) out.push(`<p class="notes-lead">${inline(line.replace(/^>\s?/, ''))}</p>`);
+    else if (/^-{3,}$/.test(line.trim())) out.push('<hr />');
+    else if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  if (list) out.push('</ul>');
+  return out.join('');
+}
+
+function renderAppUpdate() {
+  const el = $('#appUpdate');
+  const u = state.appUpdate;
+  const show = u && u.available && !u.skipped && !state.appUpdateDismissed;
+  el.hidden = !show;
+  if (show) {
+    el.innerHTML = `<span class="app-update-text">✨ <b>Version ${esc(u.latest)}</b> of AddOn Update Tool is available. You have v${esc(u.current)}.</span>
+      <button class="btn small" data-act="app-notes">What's new</button>
+      <button class="btn small primary" data-act="app-download">Download</button>
+      <button class="btn small ghost" data-act="app-skip" title="Don't show this version again">Skip this version</button>
+      <button class="icon" data-act="app-dismiss" aria-label="Hide until next start">✕</button>`;
+  }
+  const status = $('#appUpdateStatus');
+  if (status) status.textContent = appUpdateStatusText();
+}
+
+async function checkAppUpdate(manual, btn) {
+  try {
+    if (btn) btn.disabled = true;
+    const r = await call(api.checkAppUpdate, manual);
+    if (!r) return;
+    state.appUpdate = r;
+    if (manual) {
+      state.appUpdateDismissed = false;
+      toast(r.available ? `Version ${r.latest} is available` : `You have the latest version (v${r.current})`);
+      if (r.available) r.skipped = false;
+    }
+  } catch (e) {
+    state.appUpdate = { error: e.message };
+    if (manual) toast(`Couldn't check for updates: ${e.message}`, true);
+  } finally {
+    if (btn) btn.disabled = false;
+    renderAppUpdate();
+  }
+}
+
+function appNotesDialog() {
+  const u = state.appUpdate;
+  // Drop the GitHub-only footer ("Download … below", compare link); the buttons here cover it.
+  const notes = String(u.notes || '').split(/\r?\n-{3,}\s*\r?\n\s*\*\*Download:/)[0];
+  const body = modal(`What's new in v${u.latest}`, `<div class="notes">${notesHtml(notes) || '<p class="sub">No release notes.</p>'}</div>
+    <div class="row-end"><button class="btn ghost" data-act="open" data-url="${esc(u.url)}">Open on GitHub</button>
+      <button class="btn primary" data-act="app-download">Download v${esc(u.latest)}</button></div>`);
+  body.scrollTop = 0;
+}
+
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act^="app-"]');
+  if (!el) return;
+  const act = el.dataset.act;
+  const u = state.appUpdate;
+  if (act === 'app-check') checkAppUpdate(true, el);
+  else if (act === 'app-notes') appNotesDialog();
+  else if (act === 'app-download') {
+    api.openUrl(u.download ? u.download.url : u.url);
+    toast(u.download ? `Downloading ${u.download.name}. Run it from your Downloads folder.` : 'Opening the release page…');
+  } else if (act === 'app-skip') {
+    state.settings = await call(api.skipVersion, u.latest);
+    u.skipped = true;
+    renderAppUpdate();
+  } else if (act === 'app-dismiss') {
+    state.appUpdateDismissed = true;
+    renderAppUpdate();
+  }
+});
+
 (async () => {
   await refresh();
-  if (state.settings && state.settings.wowPath && state.settings.autoCheck && state.overview && state.overview.addons.length) {
-    checkAll();
-  }
+  checkAppUpdate(false);
+  if (!(state.settings && state.settings.wowPath && state.overview && state.overview.addons.length)) return;
+  await repairOldInstalls();
+  if (state.settings.autoCheck) checkAll();
 })();
