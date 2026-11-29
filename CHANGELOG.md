@@ -11,6 +11,18 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ---
 
+## [0.4.1] — 2026-11-29
+
+> **Nothing left behind.** Addons keep their textures, fonts and sounds from `Images/` and `Media/` folders, and AzerothQuest joins the catalog.
+
+### ✨ New
+- New in the catalog: **AzerothQuest**, a quest guide for 3.3.5a and AzerothCore, and Questie Auto TomTom (287 → 289 addons).
+
+### 🐛 Fixed
+- **Textures, fonts and sounds in `Images/` or `Media/` folders were left out** for addons that sit at the root of their repository. For example, AzerothQuest's arrow, and the graphics or fonts of Afflicted3, ElvUI Extras, Enemy Cooldowns, Equipence, Gladdy, Johnny's Professions, Johnny's Raid Comp, MinimapButtonButton, PlatesClasses and RatingBuster. Such folders are now kept whenever they hold files the game can load, while `tests/`, `docs/` and `screenshots/` are still skipped. Click *Reinstall* (⋯ menu) on affected addons, or wait for their next update.
+
+---
+
 ## [0.4.0] — 2026-11-28
 
 > **Modules and libraries.** Install the client addon that sits inside a server module straight from its folder link, and fix a missing Ace3 with one click. The catalog grows to 287 addons.
@@ -97,7 +109,8 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 ### 🧰 For contributors
 - GitHub Actions run the tests on every push and build a portable `.exe` release for every `v*` tag.
 
-[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.1.0...v0.2.0

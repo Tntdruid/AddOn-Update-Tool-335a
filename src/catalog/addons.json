@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T08:33:49.426Z",
+  "generated": "2026-11-29T10:53:01.584Z",
   "interface": 30300,
   "addons": [
     {
@@ -115,7 +115,7 @@
       "category": "Libraries",
       "description": "The Ace3 addon framework for 3.3.5a: the official Release-r960, the last Ace3 release for WotLK. Required by many addons.",
       "author": "Tntdruid",
-      "stars": 0
+      "stars": 1
     },
     {
       "name": "Achievement Tracker",
@@ -393,6 +393,17 @@
       "description": "Operations and gameplay companion for AzerothCore administrators, Game Masters, and players, with a WoW 3.3.5a addon.",
       "author": "Fersantos1975",
       "stars": 15
+    },
+    {
+      "name": "AzerothQuest",
+      "url": "https://github.com/Tntdruid/AzerothQuest",
+      "folders": [
+        "AzerothQuest"
+      ],
+      "category": "Quests & leveling",
+      "description": "Quest guide addon for WoW 3.3.5a and AzerothCore (under development)",
+      "author": "Tntdruid",
+      "stars": 0
     },
     {
       "name": "Bagnon",
@@ -1035,7 +1046,7 @@
       "category": "Interface & UI",
       "description": "ElvUI for World of Warcraft - Wrath of the Lich King (3.3.5a)",
       "author": "ElvUI-WotLK",
-      "stars": 489
+      "stars": 490
     },
     {
       "name": "ElvUI AddOn Skins",
@@ -2063,7 +2074,7 @@
       "category": "Boss mods & raiding",
       "description": "World of Warcraft Wrath of the Lich King 3.3.5a addon that places markers on the world map to show the locations of dungeons, raids, world bosses, boats, zeppelins, trams & portals.",
       "author": "Drakensangs",
-      "stars": 9
+      "stars": 10
     },
     {
       "name": "Modern Spellbook",
@@ -2285,7 +2296,7 @@
       "category": "Class & rotation",
       "description": "This version of PallyPower for WoW 3.3.5a introduces several new features",
       "author": "NoM0Re",
-      "stars": 33
+      "stars": 34
     },
     {
       "name": "Pawn",
@@ -2308,7 +2319,7 @@
       "category": "Quests & leveling",
       "description": "pfQuest for WotLK 3.3.5a — quest helper & database browser with a complete Wrath database and a modernized UI. Companion to GW2 UI WotLK Reforged.",
       "author": "stevemcqueenz",
-      "stars": 15
+      "stars": 16
     },
     {
       "name": "Plate Buffs",
@@ -2374,7 +2385,7 @@
       "category": "Other",
       "description": "A World of Warcraft WotLK 3.3.5a Addon for AzerothCore Private Servers that tracks gear score, iLvL, gear slots, specs, strategies, and raid composition for your entire playerbot roster.",
       "author": "Lichborne-AC",
-      "stars": 32
+      "stars": 33
     },
     {
       "name": "Pocket Storage",
@@ -2518,6 +2529,17 @@
       "description": "AzerothCore 3.3.5a module + client addon: shows quest objective locations on the minimap (WotLK never had this natively)",
       "author": "warblups",
       "stars": 4
+    },
+    {
+      "name": "Questie Auto TomTom",
+      "url": "https://github.com/SuttonX/QuestieAutoTomTom",
+      "folders": [
+        "QuestieAutoTomTom"
+      ],
+      "category": "Quests & leveling",
+      "description": "Automatic Questie objective and turn-in waypoints for TomTom on WoW WotLK 3.3.5a",
+      "author": "SuttonX",
+      "stars": 3
     },
     {
       "name": "Questie v11.6.0",
@@ -2728,7 +2750,7 @@
       "category": "Quests & leveling",
       "description": "A backport of the addon made by RestedXP/RXPGuides to the 3.3.5 version of WoW-WotLK",
       "author": "PottedSalame",
-      "stars": 20
+      "stars": 21
     },
     {
       "name": "Ret Rotation",
@@ -3184,7 +3206,7 @@
       "category": "Other",
       "description": "TurboPlates for 3.3.5a WOTLK client",
       "author": "esurm",
-      "stars": 4
+      "stars": 5
     },
     {
       "name": "UltimateLoot",
@@ -3335,7 +3357,7 @@
       "category": "Boss mods & raiding",
       "description": "Collection of addons compatible with Classic & TBC Dungeon Maps patch for WoW WotLK (3.3.5a)",
       "author": "Trimitor",
-      "stars": 57
+      "stars": 58
     },
     {
       "name": "WoW Legends GM",

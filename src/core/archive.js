@@ -6,6 +6,21 @@ const { parseToc, tocBaseName, compatibility } = require('./toc');
 /** Folders inside repos that never contain installable addons. */
 const IGNORED_DIRS = /^(\.git|\.github|\.vscode|\.idea|docs?|screenshots?|media|images?|\.circleci|node_modules|tests?)$/i;
 
+/** Folders that never belong in an installed addon (tooling, tests, docs, screenshots). */
+const ALWAYS_SKIP_DIRS = /^(\.git|\.github|\.vscode|\.idea|\.circleci|node_modules|docs?|tests?|screenshots?)$/i;
+
+/** Files the 3.3.5a client can load (code, UI, textures, fonts, sounds, models). */
+const GAME_FILE = /\.(lua|xml|toc|blp|tga|ttf|otf|ogg|mp3|wav|m2|skin|anim)$/i;
+
+/** The first ignorable folder in a relative path ("Images" for "Images/Arrow.blp"), or null. */
+function ignoredDirOf(rel) {
+  const parts = rel.split('/');
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (IGNORED_DIRS.test(parts[i]) && !ALWAYS_SKIP_DIRS.test(parts[i])) return parts.slice(0, i + 1).join('/');
+  }
+  return null;
+}
+
 /**
  * Unzip an archive into a { "dir/file": Uint8Array } map, skipping directory entries.
  * The single top-level folder that GitHub/GitLab archives add is stripped.
@@ -178,10 +193,25 @@ function dedupe(found) {
 function filesForAddon(files, addon) {
   const out = {};
   const pre = addon.prefix ? `${addon.prefix}/` : '';
+  const rels = Object.keys(files)
+    .filter((p) => !pre || p.startsWith(pre))
+    .map((p) => p.slice(pre.length));
+  // Folders like Images/ or Media/ are usually repo extras (screenshots), but many
+  // addons keep in-game textures and sounds there. Keep such a folder whenever it
+  // holds anything the client can load.
+  const keepDirs = new Set();
+  for (const rel of rels) {
+    const dir = ignoredDirOf(rel);
+    if (dir && GAME_FILE.test(rel)) keepDirs.add(dir);
+  }
   for (const [path, data] of Object.entries(files)) {
     if (pre && !path.startsWith(pre)) continue;
     let rel = path.slice(pre.length);
-    if (!pre && rel.split('/').some((p, i, arr) => i < arr.length - 1 && IGNORED_DIRS.test(p))) continue;
+    if (!pre) {
+      if (rel.split('/').some((p, i, arr) => i < arr.length - 1 && ALWAYS_SKIP_DIRS.test(p))) continue;
+      const dir = ignoredDirOf(rel);
+      if (dir && !keepDirs.has(dir)) continue;
+    }
     if (!pre && /^(\.git\w*|\.pkgmeta|\.editorconfig|\.luacheckrc)$/i.test(rel)) continue;
     if (addon.renameToc && rel === addon.toc) rel = addon.renameToc;
     out[rel] = data;

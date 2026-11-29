@@ -124,3 +124,33 @@ test('scanner groups modules under their parent addon', async () => {
   const dbm = groups.find((g) => g.main && g.main.folder === 'DBM-Core');
   assert.deepEqual(dbm.modules.map((m) => m.folder), ['DBM-Party']);
 });
+
+test('root addons keep Images/ or Media/ folders that hold game files (regression: AzerothQuest lost its arrow texture)', () => {
+  const files = readArchive(
+    makeZip({
+      'AQ-main/AzerothQuest.toc': toc('AzerothQuest'),
+      'AQ-main/InstanceArrow.lua': '',
+      'AQ-main/Images/Arrow.blp': 'blp',
+      'AQ-main/Images/ArrowLicense.txt': 'license',
+      'AQ-main/Media/Sounds/ding.ogg': 'ogg',
+      'AQ-main/screenshots/guide.png': 'png',
+      'AQ-main/docs/manual.md': 'md',
+      'AQ-main/docs/sitemap.xml': 'xml',
+      'AQ-main/tests/run_tests.lua': 'lua',
+      'AQ-main/Libs/LibStub/tests/test.lua': 'lua',
+      'AQ-main/Libs/LibStub/LibStub.lua': 'lua',
+      'AQ-main/.github/workflows/ci.yml': 'yml',
+      'AQ-main/.github/workflows/helper.lua': 'lua',
+    }),
+  );
+  const [aq] = findAddons(files, { repoName: 'AzerothQuest' });
+  const out = Object.keys(filesForAddon(files, aq)).sort();
+  assert.deepEqual(out, [
+    'AzerothQuest.toc',
+    'Images/Arrow.blp',
+    'Images/ArrowLicense.txt',
+    'InstanceArrow.lua',
+    'Libs/LibStub/LibStub.lua',
+    'Media/Sounds/ding.ogg',
+  ]);
+});
