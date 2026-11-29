@@ -11,7 +11,7 @@ class Settings {
   constructor(dir, safeStorage) {
     this.file = path.join(dir, 'settings.json');
     this.safe = safeStorage && safeStorage.isEncryptionAvailable() ? safeStorage : null;
-    this.data = { wowPath: null, recentWowPaths: [], tokens: {}, autoCheck: true, closeOnLaunch: false };
+    this.data = { wowPath: null, recentWowPaths: [], tokens: {}, autoCheck: true, closeOnLaunch: false, checkAppUpdates: true, skipVersion: null };
   }
 
   async load() {
@@ -54,6 +54,8 @@ class Settings {
       recentWowPaths: this.data.recentWowPaths || [],
       autoCheck: this.data.autoCheck !== false,
       closeOnLaunch: Boolean(this.data.closeOnLaunch),
+      checkAppUpdates: this.data.checkAppUpdates !== false,
+      skipVersion: this.data.skipVersion || null,
       tokenHosts: Object.keys(this.data.tokens || {}),
     };
   }

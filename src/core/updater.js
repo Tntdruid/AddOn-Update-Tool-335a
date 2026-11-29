@@ -12,6 +12,14 @@ const { HttpClient, mapLimit } = require('./http');
 const CONCURRENCY = 6;
 
 /**
+ * Revision of the install logic. Bump it when a fix changes which files get
+ * installed; repair() then checks addons installed by older revisions once.
+ *  1: initial
+ *  2: keep Images/ and Media/ folders that hold game files (v0.4.1)
+ */
+const INSTALLER_REV = 2;
+
+/**
  * High-level operations for one WoW installation.
  */
 class Updater {
@@ -239,25 +247,30 @@ class Updater {
     }
   }
 
-  /** Download and install the head of an addon's branch. */
-  async install(addon, head) {
-    head = head || (await this.headOf(addon));
+  /** Download a commit and work out the folders (and their files) to install. */
+  async prepareFolders(addon, sha) {
     const s = src.parseRepoUrl(addon.url);
-    this.log(`Downloading ${addon.id}@${addon.branch} (${head.sha.slice(0, 7)})`);
-    const bytes = await this.http.buffer(src.endpoints(s).archive(head.sha));
+    this.log(`Downloading ${addon.id}@${addon.branch} (${sha.slice(0, 7)})`);
+    const bytes = await this.http.buffer(src.endpoints(s).archive(sha));
     const files = limitToSubpath(readArchive(bytes), addon.subpath);
     const all = findAddons(files, { repoName: s.repo });
     if (!all.length) {
       throw new Error(addon.subpath ? `No addon (.toc file) found in ${addon.subpath}/` : 'No addon (.toc file) found in the repository');
     }
     const found = applyInclude(all, addon.include);
+    return { found, folders: found.map((f) => ({ name: f.name, files: filesForAddon(files, f) })) };
+  }
+
+  /** Download and install the head of an addon's branch. */
+  async install(addon, head) {
+    head = head || (await this.headOf(addon));
+    const { found, folders } = await this.prepareFolders(addon, head.sha);
     const warnings = [];
     for (const f of found) {
       if (f.compat === 'newer') {
         warnings.push(`${f.name} targets interface ${f.interface} (newer than 3.3.5a's 30300) and may not work`);
       }
     }
-    const folders = found.map((f) => ({ name: f.name, files: filesForAddon(files, f) }));
     const result = await installer.installFolders(this.wowDir, addon.id, folders, {
       previousFolders: addon.folders,
       meta: { sha: addon.installedSha, branch: addon.branch, commitDate: addon.commitDate },
@@ -266,6 +279,7 @@ class Updater {
       folders: result.installed,
       installedSha: head.sha,
       installedAt: new Date().toISOString(),
+      installerRev: INSTALLER_REV,
       commitDate: head.date || null,
       remoteSha: head.sha,
       remoteDate: head.date || null,
@@ -282,6 +296,47 @@ class Updater {
       warnings.push(`${ours[0]} requires ${dep}, which is not installed`);
     }
     return { installed: result.installed, removed: result.removed, warnings, missingDeps };
+  }
+
+  /**
+   * One-time repair after a fix to the install logic. Addons installed by an
+   * older revision are compared against the *same* commit (no silent upgrade);
+   * only those with files missing on disk are reinstalled (with a backup).
+   * Cheap on later runs: everything checked is stamped with the current revision.
+   * @returns {Promise<Array<{id:string, repaired:boolean, missing:number, error?:string}>>}
+   */
+  async repair(onProgress = () => {}) {
+    const targets = this.state.addons.filter((a) => a.installedSha && (a.installerRev || 1) < INSTALLER_REV);
+    const results = [];
+    for (const a of targets) {
+      let r;
+      try {
+        const { folders } = await this.prepareFolders(a, a.installedSha);
+        let missing = 0;
+        for (const f of folders) {
+          for (const rel of Object.keys(f.files)) {
+            if (!(await installer.exists(path.join(this.addonsDir, f.name, ...rel.split('/'))))) missing++;
+          }
+        }
+        if (missing) {
+          const res = await installer.installFolders(this.wowDir, a.id, folders, {
+            previousFolders: a.folders,
+            meta: { sha: a.installedSha, branch: a.branch, commitDate: a.commitDate, repair: true },
+          });
+          a.folders = res.installed;
+          this.log(`Repaired ${a.id}: restored ${missing} missing file${missing === 1 ? '' : 's'}`);
+        }
+        a.installerRev = INSTALLER_REV;
+        r = { id: a.id, repaired: missing > 0, missing };
+      } catch (err) {
+        // Leave the revision alone so it is retried next time (e.g. offline).
+        r = { id: a.id, repaired: false, missing: 0, error: err.message };
+      }
+      results.push(r);
+      onProgress(results.length, targets.length, r);
+    }
+    if (targets.length) await this.save();
+    return results;
   }
 
   /** Check all managed addons for updates (cheap: ETag-cached commit lookups). */
@@ -383,6 +438,8 @@ class Updater {
     a.installedSha = (meta && meta.sha) || null;
     a.commitDate = (meta && meta.commitDate) || null;
     a.installedAt = new Date().toISOString();
+    // The backup may come from an older install revision; let repair() re-check it.
+    delete a.installerRev;
     await this.save();
     return { restored };
   }
@@ -523,4 +580,4 @@ function wowDirFrom(p) {
   return /\.exe$/i.test(p) ? path.dirname(p) : p;
 }
 
-module.exports = { Updater, statusOf, scoreRepo, wowDirFrom, applyInclude };
+module.exports = { Updater, statusOf, scoreRepo, wowDirFrom, applyInclude, INSTALLER_REV };

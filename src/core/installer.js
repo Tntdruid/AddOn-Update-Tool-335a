@@ -197,4 +197,4 @@ async function uninstallFolders(wowDir, addonId, folderNames) {
   return { removed: moved, backup: moved.length ? backupDir : null };
 }
 
-module.exports = { installFolders, listBackups, restoreBackup, uninstallFolders, layout, assertSafeName, MAX_BACKUPS };
+module.exports = { installFolders, listBackups, restoreBackup, uninstallFolders, layout, assertSafeName, exists, MAX_BACKUPS };
