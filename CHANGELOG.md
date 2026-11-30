@@ -11,6 +11,18 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ---
 
+## [0.5.1] — 2026-11-30
+
+> **QuestieAzeroth joins the catalog.** Addons that ship a fallback TOC install under the right name.
+
+### ✨ New
+- New in the catalog: **QuestieAzeroth**, Questie-335 for AzerothCore with mod-individual-progression, made to work with AzerothQuest (289 → 290 addons).
+
+### 🐛 Fixed
+- **Addons with a fallback TOC could not be installed.** A `.toc` with `## Interface: 00000` is never loaded by the game; QuestieAzeroth ships one (`Questie.toc`) that only tells you to rename the folder. Next to `Questie-335.toc` it left the app unable to name the folder. Such fallback TOCs are now ignored when the folder has a real one, so QuestieAzeroth installs as `Questie-335`.
+
+---
+
 ## [0.5.0] — 2026-11-29
 
 > **Keeps itself in shape.** The app tells you when a new version is out, and quietly restores files that older versions left out of your addons.

@@ -154,3 +154,17 @@ test('root addons keep Images/ or Media/ folders that hold game files (regressio
     'Media/Sounds/ding.ogg',
   ]);
 });
+
+test('a fallback TOC with Interface 0 does not hide the real one (QuestieAzeroth)', () => {
+  const files = readArchive(
+    makeZip({
+      'QuestieAzeroth-335/Questie-335.toc': toc('Questie-335'),
+      'QuestieAzeroth-335/Questie.toc': toc('Questie install folder problem', '00000'),
+      'QuestieAzeroth-335/Questie.lua': 'lua',
+    }),
+  );
+  const found = findAddons(files, { repoName: 'QuestieAzeroth' });
+  assert.deepEqual(names(found), ['Questie-335']);
+  assert.equal(found[0].toc, 'Questie-335.toc');
+  assert.equal(found[0].compat, 'ok');
+});
