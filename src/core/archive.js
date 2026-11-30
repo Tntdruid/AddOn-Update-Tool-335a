@@ -124,7 +124,11 @@ function findAddons(files, opts = {}) {
     if (!node || depth > 6) return;
     const dirName = dir ? dir.split('/').pop() : opts.repoName || '';
     if (dir && IGNORED_DIRS.test(dirName)) return;
-    const tocs = [...node.files].filter((f) => /\.toc$/i.test(f));
+    let tocs = [...node.files].filter((f) => /\.toc$/i.test(f));
+    // A TOC with "## Interface: 0" is a fallback the game never loads (QuestieAzeroth's Questie.toc, which
+    // only says to rename the folder): left out when the folder has a real one, so Questie-335.toc names it.
+    const real = tocs.filter((t) => parseToc(strFromU8(files[dir ? `${dir}/${t}` : t])).interface !== 0);
+    if (real.length && real.length < tocs.length) tocs = real;
     const hit = addonNameForDir(dirName, tocs, dir ? null : opts.repoName);
     if (hit) {
       const tocPath = dir ? `${dir}/${hit.toc}` : hit.toc;

@@ -2578,6 +2578,17 @@
       "stars": 5
     },
     {
+      "name": "QuestieAzeroth",
+      "url": "https://github.com/Tntdruid/QuestieAzeroth",
+      "folders": [
+        "Questie-335"
+      ],
+      "category": "Quests & leveling",
+      "description": "Questie-335 for AzerothCore with mod-individual-progression: quest data that follows the progression stages, made to work with AzerothQuest.",
+      "author": "Tntdruid",
+      "stars": 0
+    },
+    {
       "name": "QuestLogZones",
       "url": "https://github.com/Souicia/wow-3.3.5a-quest50-chars15",
       "folders": [
