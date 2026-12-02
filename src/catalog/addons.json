@@ -2581,7 +2581,7 @@
       "name": "QuestieAzeroth",
       "url": "https://github.com/Tntdruid/QuestieAzeroth",
       "folders": [
-        "Questie-335"
+        "QuestieAzeroth"
       ],
       "category": "Quests & leveling",
       "description": "Questie-335 for AzerothCore with mod-individual-progression: quest data that follows the progression stages, made to work with AzerothQuest.",
