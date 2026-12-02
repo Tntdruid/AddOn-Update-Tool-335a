@@ -11,6 +11,15 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ---
 
+## [0.5.2] — 2026-12-02
+
+> **QuestieAzeroth gets a folder of its own.**
+
+### 🔄 Changed
+- **QuestieAzeroth** installs into its own folder, `QuestieAzeroth`, instead of `Questie-335`, so it is no longer confused with other Questie-335 versions.
+
+---
+
 ## [0.5.1] — 2026-11-30
 
 > **QuestieAzeroth joins the catalog.** Addons that ship a fallback TOC install under the right name.
