@@ -43,6 +43,7 @@
     "url": "https://github.com/Tntdruid/AddOn-Update-Tool-335a"
   },
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
+    "tar@<8.1.2": "^8.1.2"
   }
 }

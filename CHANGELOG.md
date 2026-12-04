@@ -9,6 +9,9 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ## [Unreleased]
 
+### 🧰 For contributors
+- The build tools no longer use vulnerable versions of `tar` (17 Dependabot alerts) or `cross-spawn`. `tar` is lifted to 8.1.2 with an npm override, because electron-builder and node-gyp only allow 7.x, so Dependabot couldn't update it. `cross-spawn` 7.1.2 came from Dependabot. Both only affect the tooling that builds the exe; the app itself was never affected.
+
 ---
 
 ## [0.5.2] — 2026-12-02
