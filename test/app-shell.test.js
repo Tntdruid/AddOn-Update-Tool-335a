@@ -83,3 +83,29 @@ test('backend: tokens go to the secret store when there is one, never to the set
   await b2.invoke('settings:token', 'github.com', '');
   assert.equal(store.has('github.com'), false);
 });
+
+test('the Tauri bridge never replaces the global fetch (regression: Tauri IPC uses it and deadlocked)', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'tauri', 'bridge.js'), 'utf8');
+  assert.doesNotMatch(src, /(globalThis|window|self)\.fetch\s*=/);
+  assert.match(src, /fetch: tauriFetch/);
+});
+
+test('backend sends HTTP through the host fetch when the host has one', async () => {
+  const seen = [];
+  const h = await host({
+    host: {
+      fetch: async (url) => {
+        seen.push(String(url));
+        return { ok: true, status: 200, headers: { get: () => null }, text: async () => 'https://github.com/o/r : main\n', json: async () => ({ addons: [] }) };
+      },
+    },
+  });
+  const wow = await makeWow();
+  const b = createBackend(h.host);
+  await b.init();
+  await b.invoke('wow:use', wow);
+  const r = await b.invoke('import:read', 'https://example.com/config.yaml');
+  assert.equal(r.ok, true, r.error);
+  assert.ok(seen.includes('https://example.com/config.yaml'));
+  assert.ok(seen.some((u) => u.includes('raw.githubusercontent.com')), 'catalog fetched through the host too');
+});

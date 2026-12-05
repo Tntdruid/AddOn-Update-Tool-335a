@@ -14,9 +14,6 @@ const { open } = require('@tauri-apps/plugin-dialog');
 const { openUrl, openPath } = require('@tauri-apps/plugin-opener');
 const { fetch: tauriFetch } = require('@tauri-apps/plugin-http');
 
-// The core uses the global fetch (GitHub API, downloads): route it through Rust.
-globalThis.fetch = tauriFetch;
-
 const { createBackend } = require('../app/backend');
 const { API_CHANNELS } = require('../app/channels');
 const APP_VERSION = require('../../package.json').version;
@@ -34,6 +31,9 @@ async function start() {
     version: APP_VERSION,
     dataDir: await appDataDir(),
     secretStore,
+    // HTTP via Rust (no CORS limits). Passed explicitly: overriding the global fetch
+    // would break Tauri's own IPC, which uses it on Windows.
+    fetch: tauriFetch,
     emitLog: (entry) => listeners.forEach((fn) => fn(entry)),
     pickFile: async ({ title, filters }) => {
       const r = await open({ title, filters, multiple: false, directory: false });

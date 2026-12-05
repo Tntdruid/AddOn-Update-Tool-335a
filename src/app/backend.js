@@ -17,6 +17,7 @@
  * @property {()=>Promise<string[]>} candidateDirs   folders that may contain Wow.exe (next to the app)
  * @property {()=>void} quit
  * @property {(entry:{message:string, level:string, time:number})=>void} emitLog
+ * @property {typeof fetch} [fetch]        HTTP client; defaults to the global fetch
  */
 
 const path = require('node:path');
@@ -50,11 +51,14 @@ function createBackend(host) {
   let catalogLoad = null;
 
   const log = (message, level = 'info') => host.emitLog({ message, level, time: Date.now() });
+  // HTTP goes through the host's fetch when it has one (Tauri: the http plugin, which
+  // has no CORS limits). The global fetch must stay untouched under Tauri: its IPC uses it.
+  const doFetch = (...args) => (host.fetch || globalThis.fetch)(...args);
 
   /** Load the addon catalog once (remote copy if newer, else the bundled one). */
   function ensureCatalog(force = false) {
     if (!catalogLoad || force) {
-      const client = new HttpClient({ tokens: settings.tokens() });
+      const client = new HttpClient({ fetch: doFetch, tokens: settings.tokens() });
       catalogLoad = loadCatalog(client, bundledCatalog).then((c) => {
         catalog = c;
         if (updater) updater.setCatalog(c.entries);
@@ -69,7 +73,7 @@ function createBackend(host) {
     if (!dir) throw new Error('Choose your WoW 3.3.5a folder first');
     await ensureCatalog();
     if (updater && updater.wowDir === dir) return updater;
-    const http = new HttpClient({ tokens: settings.tokens() });
+    const http = new HttpClient({ fetch: doFetch, tokens: settings.tokens() });
     updater = await new Updater(dir, { http, log, catalog: catalog.entries }).load();
     return updater;
   }
@@ -158,7 +162,7 @@ function createBackend(host) {
     // App updates: ask GitHub Releases whether a newer version of this app exists.
     'app:checkUpdate': async (manual) => {
       if (!manual && settings.data.checkAppUpdates === false) return null;
-      const r = await checkAppUpdate(new HttpClient({ tokens: settings.tokens() }), host.version);
+      const r = await checkAppUpdate(new HttpClient({ fetch: doFetch, tokens: settings.tokens() }), host.version);
       const skipped = !manual && r.available && settings.data.skipVersion === r.latest;
       if (r.available) log(`AddOn Update Tool v${r.latest} is available (you have v${host.version})`);
       else if (manual) log(`AddOn Update Tool v${host.version} is the latest version`);
@@ -193,7 +197,7 @@ function createBackend(host) {
       let text;
       let label;
       if (url) {
-        const res = await fetch(configRawUrl(url), { headers: { 'User-Agent': 'AddonUpdateTool-335a' } });
+        const res = await doFetch(configRawUrl(url), { headers: { 'User-Agent': 'AddonUpdateTool-335a' } });
         if (!res.ok) throw new Error(`Could not download the config (HTTP ${res.status})`);
         text = await res.text();
         if (text.length > 1024 * 1024) throw new Error('That file is too large to be a config');
