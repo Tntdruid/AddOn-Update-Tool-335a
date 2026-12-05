@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T10:53:01.584Z",
+  "generated": "2026-12-05T07:34:10.071Z",
   "interface": 30300,
   "addons": [
     {
@@ -572,6 +572,17 @@
       "description": "WoW 3.3.5 Interface addon for the mod-ollama-bot-buddy module.",
       "author": "DustinHendrickson",
       "stars": 9
+    },
+    {
+      "name": "BuffBless",
+      "url": "https://github.com/holomdev/BuffBless",
+      "folders": [
+        "BuffBless"
+      ],
+      "category": "Class & rotation",
+      "description": "Paladin buff assignment and missing-buff tracker for WoW 3.3.5a",
+      "author": "holomdev",
+      "stars": 0
     },
     {
       "name": "Buffet",
