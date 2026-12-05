@@ -9,14 +9,24 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test \"test/**/*.test.js\"",
-    "dist": "electron-builder --win portable"
+    "dist": "electron-builder --win portable",
+    "build:web": "node tools/build-web.js",
+    "tauri:build": "tauri build",
+    "tauri:dev": "tauri dev"
   },
   "dependencies": {
     "fflate": "^0.8.3"
   },
   "devDependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-fs": "^2.8.0",
+    "@tauri-apps/plugin-http": "^2.10.0",
+    "@tauri-apps/plugin-opener": "^2.7.3",
     "electron": "^45.4.1",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
   },
   "build": {
     "appId": "dk.addonupdatetool.wotlk",

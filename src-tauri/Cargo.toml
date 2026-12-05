@@ -1,0 +1,27 @@
+[package]
+name = "addon-update-tool"
+version = "0.5.2"
+description = "Smart desktop updater for World of Warcraft 3.3.5a AddOns"
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-fs = "2.8"
+tauri-plugin-dialog = "2.9"
+tauri-plugin-opener = "2.7"
+# unsafe-headers: GitHub's API requires a User-Agent header, which the plugin
+# otherwise strips as a "forbidden" browser header.
+tauri-plugin-http = { version = "2.10", features = ["unsafe-headers"] }
+keyring = { version = "3", features = ["windows-native"] }
+serde = { version = "1", features = ["derive"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

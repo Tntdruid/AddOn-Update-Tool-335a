@@ -1,0 +1,42 @@
+name: Tauri build
+
+# Builds the Tauri version of the app (small exe using the system's WebView2) on
+# Windows, where Rust and the MSVC tools are available, and uploads the exe as an
+# artifact. Runs on the tauri branch, on pull requests and on demand.
+
+on:
+  push:
+    branches: [tauri]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+      - run: npm test
+      - run: npx tauri build
+      - name: Exe size
+        shell: bash
+        run: ls -la src-tauri/target/release/*.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AddonUpdateTool-tauri
+          path: src-tauri/target/release/AddonUpdateTool.exe
+          if-no-files-found: error
