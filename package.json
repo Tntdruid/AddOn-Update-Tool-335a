@@ -1,6 +1,6 @@
 {
   "name": "addon-update-tool-335",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Smart desktop updater for World of Warcraft 3.3.5a AddOns hosted on GitHub, GitLab or Gitea/Codeberg",
   "license": "MIT",
   "private": true,

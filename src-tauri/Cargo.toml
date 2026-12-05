@@ -1,6 +1,6 @@
 [package]
 name = "addon-update-tool"
-version = "0.5.2"
+version = "0.6.0"
 description = "Smart desktop updater for World of Warcraft 3.3.5a AddOns"
 license = "MIT"
 edition = "2021"

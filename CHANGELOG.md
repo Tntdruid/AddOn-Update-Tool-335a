@@ -9,6 +9,10 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ## [Unreleased]
 
+---
+
+## [0.6.0] — 2026-12-05
+
 > **Lighter, faster, portable.** The app is now a single ~7 MB exe that starts quickly and keeps its settings next to itself. It used to be a ~110 MB Electron app. It looks and works the same, and anyone can now suggest addons for the catalog.
 
 ### ✨ New
@@ -159,7 +163,10 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 ### 🧰 For contributors
 - GitHub Actions run the tests on every push and build a portable `.exe` release for every `v*` tag.
 
-[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.2...v0.6.0
+[0.5.2]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.3.0...v0.4.0
