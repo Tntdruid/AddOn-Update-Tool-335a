@@ -6,7 +6,8 @@
     "https://github.com/Tntdruid/mod-pocket-vendor",
     "https://github.com/Tntdruid/mod-pocket-storage",
     "https://github.com/Tntdruid/AzerothQuest",
-    "https://github.com/Tntdruid/QuestieAzeroth"
+    "https://github.com/Tntdruid/QuestieAzeroth",
+    "https://github.com/holomdev/BuffBless"
   ],
   "exclude": [],
   "seedConfigs": [
@@ -35,6 +36,9 @@
       "name": "QuestieAzeroth",
       "category": "Quests & leveling",
       "description": "Questie-335 for AzerothCore with mod-individual-progression: quest data that follows the progression stages, made to work with AzerothQuest."
+    },
+    "holomdev/BuffBless": {
+      "category": "Class & rotation"
     }
   }
 }
