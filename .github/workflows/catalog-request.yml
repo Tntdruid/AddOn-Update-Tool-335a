@@ -63,6 +63,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.issue.number }}
           OK: ${{ steps.req.outputs.ok }}
+          ALREADY: ${{ steps.req.outputs.already }}
           PR_URL: ${{ steps.pr.outputs.pull-request-url }}
         run: |
           body="$RUNNER_TEMP/catalog-comment.md"
@@ -70,6 +71,9 @@ jobs:
           gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$body"
           if [ "$OK" = "true" ]; then
             gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label needs-info || true
+          elif [ "$ALREADY" = "true" ]; then
+            gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label needs-info || true
+            gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
           else
             gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label needs-info
           fi

@@ -162,3 +162,18 @@ test('diffCatalogs lists added, removed and changed addons', () => {
   assert.match(md, /Added \(1\)[\s\S]*New/);
   assert.match(md, /category `Other` → `PvP`/);
 });
+
+test('a repeat suggestion of an unchanged addon opens no pull request (regression)', () => {
+  const { isUnchanged } = require('../tools/catalog-request');
+  const entry = { name: 'Zeta', url: 'https://github.com/o/Zeta', folders: ['Zeta'], category: 'Other', stars: 5, description: 'new text' };
+  const catalog = { addons: [{ ...entry, stars: 2, description: 'old text' }] };
+  const config = { include: ['https://github.com/o/Zeta'], overrides: {} };
+  const same = { ok: true, entry, replaced: [], updated: true, config };
+  assert.equal(isUnchanged(catalog, config, same), true); // stars/description don't count
+  assert.equal(isUnchanged(catalog, config, { ...same, entry: { ...entry, category: 'PvP' } }), false);
+  assert.equal(isUnchanged(catalog, config, { ...same, config: { include: [], overrides: {} } }), false);
+  assert.equal(isUnchanged({ addons: [] }, config, same), false);
+  const m = messages(9, { url: entry.url }, { ...same, unchanged: true });
+  assert.equal(m.pr, undefined);
+  assert.match(m.comment, /already in the catalog/);
+});

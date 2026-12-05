@@ -51,6 +51,15 @@ function messages(issueNumber, req, r) {
       ].join('\n'),
     };
   }
+  if (r.ok && r.unchanged) {
+    return {
+      comment: [
+        `🤖 Good news: **${r.entry.name}** is already in the catalog, and nothing about it has changed, so there's nothing to add.`,
+        '',
+        'In the app, open **Browse** and search for it. If you don\'t see it, click **↻ Refresh** there or restart the app. Closing this issue.',
+      ].join('\n'),
+    };
+  }
   if (!r.ok) {
     return {
       comment: [
@@ -97,19 +106,29 @@ function messages(issueNumber, req, r) {
   };
 }
 
+/**
+ * True when the addon is already listed the same way: same name, folders, branch
+ * and category, and the config already includes it. Star counts and descriptions
+ * don't count, so a repeat suggestion doesn't open an empty pull request.
+ */
+function isUnchanged(catalog, config, r) {
+  const url = r.entry.url.toLowerCase();
+  const old = (catalog.addons || []).find((e) => String(e.url).toLowerCase() === url);
+  if (!old || r.replaced.length) return false;
+  const same = ['name', 'folders', 'branch', 'category'].every((k) => JSON.stringify(old[k] ?? null) === JSON.stringify(r.entry[k] ?? null));
+  return same && JSON.stringify(config.include || []) === JSON.stringify(r.config.include || []) && JSON.stringify(config.overrides || {}) === JSON.stringify(r.config.overrides || {});
+}
+
 async function run(env = process.env) {
   const req = parseIssue(env.ISSUE_BODY);
   let r = { ok: false, reason: 'No repository link.' };
   if (req.url) {
-    r = await addToCatalog({
-      api: makeApi(env.GITHUB_TOKEN),
-      catalog: JSON.parse(fs.readFileSync(CATALOG, 'utf8')),
-      config: JSON.parse(fs.readFileSync(CONFIG, 'utf8')),
-      url: req.url,
-      category: req.category || undefined,
-    });
+    const catalog = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
+    const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
+    r = await addToCatalog({ api: makeApi(env.GITHUB_TOKEN), catalog, config, url: req.url, category: req.category || undefined });
+    r.unchanged = r.ok && isUnchanged(catalog, config, r);
   }
-  if (r.ok) {
+  if (r.ok && !r.unchanged) {
     fs.writeFileSync(CATALOG, `${JSON.stringify(r.catalog, null, 2)}\n`);
     fs.writeFileSync(CONFIG, `${JSON.stringify(r.config, null, 2)}\n`);
   }
@@ -117,7 +136,13 @@ async function run(env = process.env) {
   const tmp = env.RUNNER_TEMP || os.tmpdir();
   fs.writeFileSync(path.join(tmp, 'catalog-comment.md'), m.comment);
   if (m.pr) fs.writeFileSync(path.join(tmp, 'catalog-pr.md'), m.pr);
-  const out = { ok: String(r.ok), name: r.ok ? r.entry.name : '', title: r.ok ? `Catalog: ${r.updated ? 'update' : 'add'} ${r.entry.name}` : '' };
+  const pr = r.ok && !r.unchanged;
+  const out = {
+    ok: String(pr),
+    already: String(Boolean(r.ok && r.unchanged)),
+    name: r.ok ? r.entry.name : '',
+    title: pr ? `Catalog: ${r.updated ? 'update' : 'add'} ${r.entry.name}` : '',
+  };
   if (env.GITHUB_OUTPUT) {
     // Names come from untrusted repos: strip newlines so they can't inject extra outputs.
     fs.appendFileSync(env.GITHUB_OUTPUT, Object.entries(out).map(([k, v]) => `${k}=${String(v).replace(/[\r\n]+/g, ' ')}`).join('\n') + '\n');
@@ -133,4 +158,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseIssue, messages, run };
+module.exports = { parseIssue, messages, run, isUnchanged };
