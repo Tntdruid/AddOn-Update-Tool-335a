@@ -218,7 +218,7 @@ function renderSettings() {
     <label class="check"><input type="checkbox" data-setting="closeOnLaunch" ${s.closeOnLaunch ? 'checked' : ''} /> Close this app when starting WoW</label>
     <label class="check"><input type="checkbox" data-setting="checkAppUpdates" ${s.checkAppUpdates ? 'checked' : ''} /> Check for new versions of this app on start</label>
     <h3>Access tokens</h3>
-    <p>Optional. Without a token GitHub allows 60 API requests/hour (update checks are cached, so this is usually enough). A token with no scopes raises it to 5000 and allows private repos. Tokens are encrypted with Windows DPAPI.</p>
+    <p>Optional. Without a token GitHub allows 60 API requests/hour (update checks are cached, so this is usually enough). A token with no scopes raises it to 5000 and allows private repos. Tokens are stored in Windows Credential Manager, not in the settings file.</p>
     ${['github.com', 'gitlab.com', 'codeberg.org']
       .map(
         (h) => `<div class="field"><label>${h}${has(h) ? ' · saved ✓' : ''}</label>
