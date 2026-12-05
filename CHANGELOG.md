@@ -11,6 +11,10 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ### ✨ New
 - **Suggest an addon.** Anyone can open a "Suggest an addon" issue with a GitHub link. A bot checks it with the app's own install logic, replies with the result, and opens a pull request that adds it to the catalog. Merged additions show up under *Browse* without an app update.
+- **Tauri build (preview).** The same app as a ~7 MB exe on the system's WebView2, instead of ~110 MB with Electron. It has the same UI and features, and access tokens are stored in Windows Credential Manager.
+
+### 🧰 For contributors
+- The app logic behind the UI moved from Electron's `main.js` to `src/app/backend.js`, shared by the Electron and Tauri shells.
 
 ### 🧰 For contributors
 - `tools/build-catalog.js --add <link>` verifies and adds a single addon. A weekly GitHub Actions job rebuilds the whole catalog and opens a pull request with what was added, removed or changed. Repos that fail to load during a rebuild keep their previous entry instead of dropping out.

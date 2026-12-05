@@ -60,14 +60,27 @@ Missing an addon under **Browse**? [Open a "Suggest an addon" issue](https://git
 npm install
 npm start        # run the app
 npm test         # node:test suite
-npm run dist     # portable .exe in dist/
+npm run dist     # portable .exe in dist/ (Electron)
 ```
 
 Structure:
 
 - `src/core/`: platform-independent logic (TOC parser, providers, archive analysis, installer, updater), fully covered by tests
-- `src/main/`: Electron main process and IPC (sandboxed renderer, contextIsolation)
-- `src/renderer/`: UI in plain HTML/CSS/JS, with no framework
+- `src/app/`: the backend behind the UI (settings, tokens, every action the UI can call). It is shared by both desktop shells, which only supply a small "host" (dialogs, links, starting Wow.exe, data folder)
+- `src/main/`: Electron shell and IPC (sandboxed renderer, contextIsolation)
+- `src/tauri/` and `src-tauri/`: Tauri shell. The backend runs in the system's WebView2, with `node:fs`/`node:path` replaced by small shims over Tauri's fs plugin, and a few Rust commands (start Wow.exe, tokens in Windows Credential Manager)
+- `src/renderer/`: UI in plain HTML/CSS/JS, with no framework, identical in both shells
+
+### Tauri build
+
+The Tauri build is a ~7 MB exe (the Electron one is ~110 MB) with the same UI and features. It needs WebView2, which comes with Windows 10/11. GitHub Actions builds it on Windows (`.github/workflows/tauri.yml`) and uploads `AddonUpdateTool.exe` as an artifact. To build locally you need [Rust](https://rustup.rs) and the Visual Studio C++ Build Tools:
+
+```powershell
+npm run build:web     # bundle the web part into dist-web/
+npm run tauri:build   # src-tauri/target/release/AddonUpdateTool.exe
+```
+
+`npm test` also runs the core's install and update test suites through the Tauri shims (`test/tauri-shims.test.js`).
 - `src/catalog/addons.json`: the addon catalog. The app fetches the latest copy from this repo, so catalog updates need no new release
 
 ### Updating the catalog
