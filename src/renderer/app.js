@@ -202,6 +202,7 @@ function renderSettings() {
   $('#view-settings').innerHTML = `<div class="settings">
     <h3>About</h3>
     <p>AddOn Update Tool 3.3.5a · v${esc(s.version || '')} <span id="appUpdateStatus" class="sub">${esc(appUpdateStatusText())}</span></p>
+    ${s.settingsFile ? `<p class="sub">Settings are saved in <code>${esc(s.settingsFile)}</code>${/AddonUpdateTool\.settings\.json$/i.test(s.settingsFile) ? ' (next to the app, so they move with it).' : ' (the app\'s own folder isn\'t writable, so they live in your user profile instead).'} Access tokens are kept in Windows Credential Manager.</p>` : ''}
     <div class="inline"><button class="btn" data-act="app-check">Check for updates</button>
       <button class="btn ghost" data-act="open" data-url="${esc(s.repoUrl)}">GitHub repository</button>
       <button class="btn ghost" data-act="open" data-url="${esc(s.repoUrl)}/releases">Releases</button>

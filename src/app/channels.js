@@ -2,8 +2,7 @@
 
 /**
  * The renderer's `api` object: method name -> backend channel.
- * Electron's preload exposes the same names (a test keeps them in sync);
- * the Tauri bridge builds `window.api` from this table.
+ * The Tauri bridge builds `window.api` from this table.
  */
 const API_CHANNELS = {
   settings: 'settings:get',

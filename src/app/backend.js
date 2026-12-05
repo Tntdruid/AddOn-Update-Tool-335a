@@ -2,14 +2,15 @@
 
 /**
  * Everything the app does behind the UI, independent of the desktop shell.
- * Electron (src/main) and Tauri (src/tauri) both create a backend and plug in a
- * small "host" for the few things that differ between them.
+ * The Tauri shell (src/tauri/bridge.js) creates a backend and plugs in a small
+ * "host" for the native bits (dialogs, links, starting Wow.exe, tokens); tests use
+ * a fake host.
  *
  * @typedef {object} Host
  * @property {string} version              app version
- * @property {string} dataDir              folder for settings.json
- * @property {object} [safeStorage]        Electron's safeStorage (DPAPI), or nothing
- * @property {object} [secretStore]        async token store (Windows Credential Manager under Tauri)
+ * @property {string[]} settingsFiles      where settings may live, preferred first (next to the exe, then app data)
+ * @property {string[]} [legacySettingsFiles] settings files of earlier versions, moved over on first run
+ * @property {object} [secretStore]        async token store (Windows Credential Manager)
  * @property {(opts:{title:string, filters:Array<{name:string, extensions:string[]}>})=>Promise<string|null>} pickFile
  * @property {(path:string)=>Promise<any>} openPath
  * @property {(url:string)=>Promise<any>} openExternal
@@ -22,7 +23,7 @@
 
 const path = require('node:path');
 const fs = require('node:fs/promises');
-const { Settings } = require('./settings');
+const { Settings, chooseSettingsFile } = require('./settings');
 const { Updater, wowDirFrom } = require('../core/updater');
 const { parseConfigEntries, configRawUrl } = require('../core/state');
 const { HttpClient } = require('../core/http');
@@ -247,7 +248,17 @@ function createBackend(host) {
   }
 
   async function init() {
-    settings = await new Settings(host.dataDir, host.safeStorage, host.secretStore).load();
+    const { file, existed } = await chooseSettingsFile(host.settingsFiles);
+    settings = await new Settings(file, host.secretStore).load();
+    if (!existed) {
+      const moved = await settings.migrateFrom(host.legacySettingsFiles || []);
+      if (moved) {
+        log(`Moved your settings from ${moved.from}`);
+        if (moved.lostTokens.length) {
+          log(`Saved tokens for ${moved.lostTokens.join(', ')} couldn't be moved from the previous version. Please save them again under Settings.`, 'warn');
+        }
+      }
+    }
     if (!settings.data.wowPath) {
       const found = await detectWowDir();
       if (found) await useWow(found).catch(() => {});

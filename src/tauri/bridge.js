@@ -1,15 +1,16 @@
 'use strict';
 
 /**
- * Tauri shell: runs the shared backend inside the webview and exposes the same
- * `window.api` as Electron's preload, so the renderer (app.js) is unchanged.
+ * Tauri shell: runs the backend inside the webview and exposes it as
+ * `window.api` for the renderer (app.js).
  * Files go through Tauri's fs plugin (via the node:fs shim), HTTP through the
  * http plugin (no CORS limits), and a few native bits through Rust commands
  * (src-tauri/src/main.rs).
  */
 
 const { invoke } = require('@tauri-apps/api/core');
-const { appDataDir } = require('@tauri-apps/api/path');
+const { appDataDir, dataDir } = require('@tauri-apps/api/path');
+const path = require('node:path'); // the Windows path shim in the bundle
 const { open } = require('@tauri-apps/plugin-dialog');
 const { openUrl, openPath } = require('@tauri-apps/plugin-opener');
 const { fetch: tauriFetch } = require('@tauri-apps/plugin-http');
@@ -26,10 +27,20 @@ const secretStore = {
   delete: (host) => invoke('secret_delete', { host }),
 };
 
+/** Name of the settings file next to the exe (portable: the folder carries the settings). */
+const PORTABLE_SETTINGS = 'AddonUpdateTool.settings.json';
+/** The Electron versions (up to 0.5.x) kept settings here, under the product name. */
+const ELECTRON_DIR = 'AddOn Update Tool 3.3.5a';
+
 async function start() {
+  const exeDir = await invoke('exe_dir');
+  const appData = await appDataDir();
   const backend = createBackend({
     version: APP_VERSION,
-    dataDir: await appDataDir(),
+    // Next to the exe when that folder is writable, else in %APPDATA%.
+    settingsFiles: [...(exeDir ? [path.join(exeDir, PORTABLE_SETTINGS)] : []), path.join(appData, 'settings.json')],
+    // Earlier versions: the Tauri preview (app data) and the Electron app.
+    legacySettingsFiles: [path.join(appData, 'settings.json'), path.join(await dataDir(), ELECTRON_DIR, 'settings.json')],
     secretStore,
     // HTTP via Rust (no CORS limits). Passed explicitly: overriding the global fetch
     // would break Tauri's own IPC, which uses it on Windows.
@@ -42,7 +53,7 @@ async function start() {
     openPath: (p) => openPath(p),
     openExternal: (url) => openUrl(url),
     launch: (exe, cwd) => invoke('launch_wow', { exe, cwd }),
-    candidateDirs: async () => [await invoke('exe_dir')],
+    candidateDirs: async () => [exeDir],
     quit: () => invoke('quit_app'),
   });
   await backend.init();

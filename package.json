@@ -1,18 +1,14 @@
 {
   "name": "addon-update-tool-335",
-  "productName": "AddOn Update Tool 3.3.5a",
   "version": "0.5.2",
   "description": "Smart desktop updater for World of Warcraft 3.3.5a AddOns hosted on GitHub, GitLab or Gitea/Codeberg",
-  "main": "src/main/main.js",
   "license": "MIT",
   "private": true,
   "scripts": {
-    "start": "electron .",
+    "start": "tauri dev",
     "test": "node --test \"test/**/*.test.js\"",
-    "dist": "electron-builder --win portable",
-    "build:web": "node tools/build-web.js",
-    "tauri:build": "tauri build",
-    "tauri:dev": "tauri dev"
+    "dist": "tauri build",
+    "build:web": "node tools/build-web.js"
   },
   "dependencies": {
     "fflate": "^0.8.3"
@@ -24,36 +20,10 @@
     "@tauri-apps/plugin-fs": "^2.8.0",
     "@tauri-apps/plugin-http": "^2.10.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
-    "electron": "^45.4.1",
-    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2"
-  },
-  "build": {
-    "appId": "dk.addonupdatetool.wotlk",
-    "productName": "AddOn Update Tool 3.3.5a",
-    "files": [
-      "src/**/*",
-      "package.json"
-    ],
-    "directories": {
-      "output": "dist"
-    },
-    "win": {
-      "target": "portable",
-      "signAndEditExecutable": true,
-      "icon": "build/icon.png",
-      "signExecutable": false
-    },
-    "portable": {
-      "artifactName": "AddonUpdateTool-${version}-portable.exe"
-    }
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/Tntdruid/AddOn-Update-Tool-335a"
-  },
-  "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
-    "tar@<8.1.2": "^8.1.2"
   }
 }

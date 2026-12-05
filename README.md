@@ -21,7 +21,7 @@ A desktop app that keeps World of Warcraft **3.3.5a (WotLK)** addons up to date 
 
 | | Original | This tool |
 |---|---|---|
-| Interface | Console | Desktop GUI (Electron) |
+| Interface | Console | Desktop GUI: one ~7 MB exe (Tauri on the WebView2 built into Windows) |
 | Setup | Hand-written `config.yaml` | Paste a URL, link addons you already have, or import a config (file or link) and tick what you want, including shared lists where every line is commented out |
 | Download | Full `git clone` | Downloads only the archive for the newest commit |
 | Update check | Clones each time | One cached API call per addon (ETag). A 304 response does not count against GitHub's rate limit |
@@ -35,11 +35,13 @@ A desktop app that keeps World of Warcraft **3.3.5a (WotLK)** addons up to date 
 | Before updating | — | **Changes** shows the commits between your version and the new one |
 | Dependencies | — | Warns when a required dependency (`## Dependencies`) is missing and installs it from the catalog with one click |
 | Unknown addons | — | Lists installed addons that aren't linked to a repo and suggests repos from the `.toc` file and a GitHub search |
-| Tokens | — | Optional tokens per host, encrypted with Windows DPAPI |
+| Tokens | — | Optional tokens per host, kept in Windows Credential Manager |
 
 ## Download
 
-Get `AddonUpdateTool-x.y.z-portable.exe` from [Releases](https://github.com/Tntdruid/AddOn-Update-Tool-335a/releases/latest). No installation is needed. Releases are built automatically by GitHub Actions when a `v*` tag is pushed.
+Get `AddonUpdateTool-x.y.z-portable.exe` from [Releases](https://github.com/Tntdruid/AddOn-Update-Tool-335a/releases/latest). No installation is needed. It uses WebView2, which comes with Windows 10 and 11. If it's missing, install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) from Microsoft. Releases are built automatically by GitHub Actions when a `v*` tag is pushed.
+
+The app is portable: its settings are saved in `AddonUpdateTool.settings.json` next to the exe. Put it in your WoW folder and everything stays together. If that folder isn't writable, the settings go to `%APPDATA%dk.addonupdatetool.wotlk` instead. Access tokens are kept in Windows Credential Manager, never in the file. Coming from version 0.5 or older? Your settings are moved over the first time you start it, but saved tokens have to be entered again.
 
 ## Usage
 
@@ -60,28 +62,27 @@ Missing an addon under **Browse**? [Open a "Suggest an addon" issue](https://git
 npm install
 npm start        # run the app
 npm test         # node:test suite
-npm run dist     # portable .exe in dist/ (Electron)
+npm run dist     # build the exe (needs Rust, see below)
 ```
 
 Structure:
 
 - `src/core/`: platform-independent logic (TOC parser, providers, archive analysis, installer, updater), fully covered by tests
-- `src/app/`: the backend behind the UI (settings, tokens, every action the UI can call). It is shared by both desktop shells, which only supply a small "host" (dialogs, links, starting Wow.exe, data folder)
-- `src/main/`: Electron shell and IPC (sandboxed renderer, contextIsolation)
+- `src/app/`: the backend behind the UI (settings, tokens, every action the UI can call). The shell only supplies a small "host" (dialogs, links, starting Wow.exe, token store), so the backend is tested on Node with a fake one
 - `src/tauri/` and `src-tauri/`: Tauri shell. The backend runs in the system's WebView2, with `node:fs`/`node:path` replaced by small shims over Tauri's fs plugin, and a few Rust commands (start Wow.exe, tokens in Windows Credential Manager)
-- `src/renderer/`: UI in plain HTML/CSS/JS, with no framework, identical in both shells
+- `src/renderer/`: UI in plain HTML/CSS/JS, with no framework
+- `src/catalog/addons.json`: the addon catalog. The app fetches the latest copy from this repo, so catalog updates need no new release
 
-### Tauri build
+### Building the exe
 
-The Tauri build is a ~7 MB exe (the Electron one is ~110 MB) with the same UI and features. It needs WebView2, which comes with Windows 10/11. GitHub Actions builds it on Windows (`.github/workflows/tauri.yml`) and uploads `AddonUpdateTool.exe` as an artifact. To build locally you need [Rust](https://rustup.rs) and the Visual Studio C++ Build Tools:
+GitHub Actions builds the exe on Windows: for every pull request (`.github/workflows/tauri.yml`, which uploads it as an artifact) and for every release tag (`build.yml`). To build locally you need [Rust](https://rustup.rs) and the Visual Studio C++ Build Tools:
 
 ```powershell
 npm run build:web     # bundle the web part into dist-web/
-npm run tauri:build   # src-tauri/target/release/AddonUpdateTool.exe
+npm run dist          # src-tauri/target/release/AddonUpdateTool.exe
 ```
 
 `npm test` also runs the core's install and update test suites through the Tauri shims (`test/tauri-shims.test.js`).
-- `src/catalog/addons.json`: the addon catalog. The app fetches the latest copy from this repo, so catalog updates need no new release
 
 ### Updating the catalog
 

@@ -1,12 +1,10 @@
 name: Tauri build
 
-# Builds the Tauri version of the app (small exe using the system's WebView2) on
-# Windows, where Rust and the MSVC tools are available, and uploads the exe as an
-# artifact. Runs on the tauri branch, on pull requests and on demand.
+# Builds the app's exe for pull requests (and on demand) and uploads it as an
+# artifact, so a change can be tried before it is released. Releases are built by
+# build.yml when a v* tag is pushed.
 
 on:
-  push:
-    branches: [tauri]
   pull_request:
   workflow_dispatch:
 
@@ -28,8 +26,6 @@ jobs:
         with:
           workspaces: src-tauri -> target
       - run: npm ci
-        env:
-          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
       - run: npm test
       - run: npx tauri build
       - name: Exe size
