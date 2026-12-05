@@ -11,6 +11,10 @@
  *
  *   GITHUB_TOKEN=... node tools/build-catalog.js [--min-stars 3] [--dry-run]
  *
+ * Add or refresh a single addon (used by the "Suggest an addon" issue workflow):
+ *
+ *   GITHUB_TOKEN=... node tools/build-catalog.js --add <repo link> [--category "Quests & leveling"] [--name X] [--dry-run]
+ *
  * tools/catalog-config.json can force-include or exclude repositories and
  * override names/categories.
  */
@@ -18,7 +22,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { findAddons } = require('../src/core/archive');
-const { parseRepoUrl, pickBranch, sourceId } = require('../src/core/source');
+const { parseRepoUrl, pickBranch, sourceId, splitRefPath } = require('../src/core/source');
 const { mapLimit } = require('../src/core/http');
 const { parseConfigEntries, configRawUrl } = require('../src/core/state');
 
@@ -26,7 +30,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'src', 'catalog', 'addons.json');
 const CONFIG = path.join(__dirname, 'catalog-config.json');
 const args = process.argv.slice(2);
-const MIN_STARS = Number(args[args.indexOf('--min-stars') + 1]) || 3;
+const MIN_STARS = Number(args.includes('--min-stars') && args[args.indexOf('--min-stars') + 1]) || 3;
 const DRY = args.includes('--dry-run');
 const MAX_TOCS = 60; // bigger repos are addon packs, not single addons
 const MAX_FOLDERS = 40;
@@ -66,27 +70,131 @@ const CATEGORIES = [
 /** Repos that ship Blizzard's own UI code rather than an addon. */
 const NOT_ADDON = /^(FrameXML|GlueXML|Blizzard_|SharedXML)/i;
 
-async function main() {
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) throw new Error('Set GITHUB_TOKEN (e.g. GITHUB_TOKEN=$(gh auth token))');
-  const config = fs.existsSync(CONFIG) ? JSON.parse(fs.readFileSync(CONFIG, 'utf8')) : {};
-  const exclude = new Set((config.exclude || []).map((u) => sourceId(parseRepoUrl(u))));
-  const overrides = config.overrides || {};
-
+/** GitHub API getter that waits out rate limits. */
+function makeApi(token) {
   const api = async (url) => {
     const res = await fetch(url, {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'aut-catalog' },
     });
-    if (res.status === 403 || res.status === 429) {
+    if ((res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0') {
       const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
       const wait = Math.max(5000, reset - Date.now() + 1000);
       console.error(`rate limited, waiting ${Math.round(wait / 1000)}s`);
       await new Promise((r) => setTimeout(r, Math.min(wait, 70000)));
       return api(url);
     }
-    if (!res.ok) throw new Error(`${res.status} ${url}`);
+    if (!res.ok) {
+      const err = new Error(`${res.status} ${url}`);
+      err.status = res.status;
+      throw err;
+    }
     return res.json();
   };
+  return api;
+}
+
+const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
+const writeJson = (file, data) => fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+
+/** Categories a request may choose (the automatic ones plus manual-only ones). */
+const CATEGORY_NAMES = [...CATEGORIES.map(([n]) => n), 'Libraries', 'Other'];
+
+/**
+ * Verify one repository and merge it into the catalog (used for addon requests).
+ * The repo is also added to the config's include list, so later full rebuilds keep it.
+ * @param {{api:Function, catalog:object, config:object, url:string, category?:string, name?:string}} p
+ * @returns {Promise<{ok:false, reason:string} | {ok:true, entry:object, replaced:object[], updated:boolean, catalog:object, config:object}>}
+ */
+async function addToCatalog({ api, catalog, config, url, category, name }) {
+  let s;
+  try {
+    s = parseRepoUrl(url);
+  } catch {
+    return { ok: false, reason: `\`${url}\` is not a repository link.` };
+  }
+  if (s.provider !== 'github') return { ok: false, reason: 'Only GitHub repositories can be added to the catalog for now.' };
+  let meta;
+  try {
+    meta = await api(`https://api.github.com/repos/${s.path}`);
+  } catch (err) {
+    if (err.status === 404) return { ok: false, reason: `\`${s.path}\` was not found. Is the repository public?` };
+    throw err;
+  }
+  if (meta.private) return { ok: false, reason: 'The repository is private.' };
+  const overrides = { ...(config.overrides || {}) };
+  const o = { ...(overrides[meta.full_name] || {}) };
+  if (category) {
+    if (!CATEGORY_NAMES.includes(category)) return { ok: false, reason: `Unknown category \`${category}\`.` };
+    o.category = category;
+  }
+  if (name) o.name = String(name).trim().slice(0, 60);
+  // A link to a branch ("/tree/wotlk" or "/tree/main/addon/Foo") pins that branch.
+  if (s.branch) {
+    const branches = (await api(`https://api.github.com/repos/${meta.full_name}/branches?per_page=100`)).map((b) => b.name);
+    const { ref } = splitRefPath(s.branch, branches);
+    if (ref && branches.includes(ref) && ref !== meta.default_branch) o.branch = ref;
+  }
+  overrides[meta.full_name] = o;
+  const v = await verifyRepo(api, meta, overrides);
+  if (!v.ok) return v;
+
+  const id = sourceId(parseRepoUrl(v.entry.url));
+  const main = v.entry.folders[0].toLowerCase();
+  const old = (catalog.addons || []).filter((e) => {
+    try {
+      return sourceId(parseRepoUrl(e.url)) === id || (e.folders[0] || '').toLowerCase() === main;
+    } catch {
+      return false;
+    }
+  });
+  const updated = old.some((e) => sourceId(parseRepoUrl(e.url)) === id);
+  const replaced = old.filter((e) => sourceId(parseRepoUrl(e.url)) !== id);
+  const addons = [...(catalog.addons || []).filter((e) => !old.includes(e)), v.entry].sort(byName);
+  const repoUrl = `https://github.com/${meta.full_name}`;
+  const include = config.include || [];
+  const newConfig = {
+    ...config,
+    include: include.some((u) => sourceId(parseRepoUrl(u)) === id) ? include : [...include, repoUrl],
+    overrides: Object.keys(o).length ? overrides : config.overrides || {},
+  };
+  if (!Object.keys(o).length) delete newConfig.overrides[meta.full_name];
+  return {
+    ok: true,
+    entry: v.entry,
+    replaced,
+    updated,
+    catalog: { ...catalog, generated: new Date().toISOString(), addons },
+    config: newConfig,
+  };
+}
+
+async function main() {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error('Set GITHUB_TOKEN (e.g. GITHUB_TOKEN=$(gh auth token))');
+  const api = makeApi(token);
+
+  if (args.includes('--add')) {
+    const opt = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined);
+    const r = await addToCatalog({
+      api,
+      catalog: readJson(OUT, { addons: [] }),
+      config: readJson(CONFIG, {}),
+      url: opt('--add'),
+      category: opt('--category'),
+      name: opt('--name'),
+    });
+    if (r.ok && !DRY) {
+      writeJson(OUT, r.catalog);
+      writeJson(CONFIG, r.config);
+    }
+    const { catalog: _c, config: _cfg, ...summary } = r;
+    console.log(JSON.stringify(summary, null, 2));
+    return;
+  }
+
+  const config = readJson(CONFIG, {});
+  const exclude = new Set((config.exclude || []).map((u) => sourceId(parseRepoUrl(u))));
+  const overrides = config.overrides || {};
 
   // 1. Candidates
   const repos = new Map();
@@ -141,57 +249,35 @@ async function main() {
 
   // 2. Verify
   const results = await mapLimit(candidates, 8, async (r) => {
-    const branches = (await api(`https://api.github.com/repos/${r.full_name}/branches?per_page=100`)).map((b) => b.name);
-    // Use a configured branch only if it exists (seed configs can be out of date).
-    const wantedBranch = overrides[r.full_name] && overrides[r.full_name].branch;
-    const branch = pickBranch(branches, r.default_branch, branches.includes(wantedBranch) ? wantedBranch : null);
-    const tree = await api(`https://api.github.com/repos/${r.full_name}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
-    const blobs = (tree.tree || []).filter((t) => t.type === 'blob').map((t) => t.path);
-    const tocs = blobs.filter((p) => /\.toc$/i.test(p));
-    if (!tocs.length || tocs.length > MAX_TOCS) return null;
-    const files = {};
-    for (const p of blobs) files[p] = new Uint8Array(0);
-    await Promise.all(
-      tocs.map(async (p) => {
-        const res = await fetch(`https://raw.githubusercontent.com/${r.full_name}/${encodeURIComponent(branch)}/${p.split('/').map(encodeURIComponent).join('/')}`);
-        files[p] = new Uint8Array(await res.arrayBuffer());
-      }),
-    );
-    const found = findAddons(files, { repoName: r.name });
-    if (!found.length || found.length > MAX_FOLDERS) return null;
-    if (found[0].interface !== 30300) return null;
-    if (NOT_ADDON.test(found[0].name)) return null;
-    const text = `${r.name} ${r.description || ''} ${(r.topics || []).join(' ')} ${found.map((f) => f.title || '').join(' ')}`.toLowerCase();
-    const o = overrides[r.full_name] || {};
-    return {
-      name: o.name || displayName(found[0], r.name),
-      url: r.html_url,
-      ...(branch !== r.default_branch ? { branch } : {}),
-      folders: found.map((f) => f.name),
-      category: o.category || (CATEGORIES.find(([, re]) => re.test(text)) || ['Other'])[0],
-      description: o.description || (r.description || '').trim().slice(0, 200),
-      author: r.owner.login,
-      stars: r.stargazers_count,
-    };
+    const v = await verifyRepo(api, r, overrides);
+    return v.ok ? { ...v.entry, forced: forced.has(r.full_name.toLowerCase()) } : null;
   });
 
-  // 3. Keep the best repo per main folder (forks of the same addon), highest stars first.
+  // 3. Keep one repo per main folder (forks of the same addon): a hand-picked
+  //    (included) repo wins, then the one with the most stars.
   const byFolder = new Map();
+  // A repo that could not be loaded this time (API error, timeout) keeps its previous
+  // entry, so a bad network day never drops addons from the catalog.
+  const previous = new Map(readJson(OUT, { addons: [] }).addons.map((e) => [e.url.toLowerCase(), e]));
   let failed = 0;
+  let kept = 0;
   for (const [i, res] of results.entries()) {
+    let e = res.ok ? res.value : null;
     if (!res.ok) {
       failed++;
       if (process.env.VERBOSE) console.error(`fail ${candidates[i].full_name}: ${res.error.message}`);
-      continue;
+      const prev = previous.get(candidates[i].html_url.toLowerCase());
+      if (!prev) continue;
+      e = { ...prev, forced: forced.has(candidates[i].full_name.toLowerCase()) };
+      kept++;
     }
-    const e = res.value;
     if (!e) continue;
     const key = e.folders[0].toLowerCase();
     const prev = byFolder.get(key);
-    if (!prev || e.stars > prev.stars) byFolder.set(key, e);
+    if (!prev || better(e, prev)) byFolder.set(key, e);
   }
-  const entries = [...byFolder.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
-  console.error(`${entries.length} verified 3.3.5a addons (${failed} repos failed to load)`);
+  const entries = [...byFolder.values()].map(({ forced: _f, ...e }) => e).sort(byName);
+  console.error(`${entries.length} verified 3.3.5a addons (${failed} repos failed to load${kept ? `, ${kept} kept from the previous catalog` : ''})`);
   const out = { generated: new Date().toISOString(), interface: 30300, addons: entries };
   if (DRY) console.log(JSON.stringify(out, null, 2));
   else {
@@ -199,6 +285,56 @@ async function main() {
     fs.writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
     console.error(`wrote ${path.relative(ROOT, OUT)}`);
   }
+}
+
+const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+const better = (a, b) => (a.forced !== b.forced ? a.forced : a.stars > b.stars);
+
+/**
+ * Check one repository the way the app would install it.
+ * @param {(url:string)=>Promise<any>} api GitHub API getter
+ * @param {object} r repository metadata from the GitHub API
+ * @param {Record<string, {name?:string, category?:string, description?:string, branch?:string}>} overrides
+ * @returns {Promise<{ok:true, entry:object, found:object[]} | {ok:false, reason:string}>}
+ */
+async function verifyRepo(api, r, overrides = {}) {
+  const branches = (await api(`https://api.github.com/repos/${r.full_name}/branches?per_page=100`)).map((b) => b.name);
+  // Use a configured branch only if it exists (seed configs can be out of date).
+  const wantedBranch = overrides[r.full_name] && overrides[r.full_name].branch;
+  const branch = pickBranch(branches, r.default_branch, branches.includes(wantedBranch) ? wantedBranch : null);
+  const tree = await api(`https://api.github.com/repos/${r.full_name}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+  const blobs = (tree.tree || []).filter((t) => t.type === 'blob').map((t) => t.path);
+  const tocs = blobs.filter((p) => /\.toc$/i.test(p));
+  if (!tocs.length) return { ok: false, reason: `No \`.toc\` file on branch \`${branch}\`, so there is no addon to install.` };
+  if (tocs.length > MAX_TOCS) return { ok: false, reason: `${tocs.length} \`.toc\` files: this looks like an addon pack, not a single addon.` };
+  const files = {};
+  for (const p of blobs) files[p] = new Uint8Array(0);
+  await Promise.all(
+    tocs.map(async (p) => {
+      const res = await fetch(`https://raw.githubusercontent.com/${r.full_name}/${encodeURIComponent(branch)}/${p.split('/').map(encodeURIComponent).join('/')}`);
+      files[p] = new Uint8Array(await res.arrayBuffer());
+    }),
+  );
+  const found = findAddons(files, { repoName: r.name });
+  if (!found.length) return { ok: false, reason: 'No addon folder found: a `.toc` file must be named like its folder (e.g. `MyAddon/MyAddon.toc`).' };
+  if (found.length > MAX_FOLDERS) return { ok: false, reason: `${found.length} addon folders: this looks like an addon pack, not a single addon.` };
+  if (found[0].interface !== 30300) {
+    return { ok: false, reason: `\`${found[0].name}\` has \`## Interface: ${found[0].interface ?? 'missing'}\`, but the catalog only lists addons made for 3.3.5a (\`30300\`).` };
+  }
+  if (NOT_ADDON.test(found[0].name)) return { ok: false, reason: `\`${found[0].name}\` is Blizzard UI code, not an addon.` };
+  const text = `${r.name} ${r.description || ''} ${(r.topics || []).join(' ')} ${found.map((f) => f.title || '').join(' ')}`.toLowerCase();
+  const o = overrides[r.full_name] || {};
+  const entry = {
+    name: o.name || displayName(found[0], r.name),
+    url: r.html_url,
+    ...(branch !== r.default_branch ? { branch } : {}),
+    folders: found.map((f) => f.name),
+    category: o.category || (CATEGORIES.find(([, re]) => re.test(text)) || ['Other'])[0],
+    description: o.description || (r.description || '').trim().slice(0, 200),
+    author: r.owner.login,
+    stars: r.stargazers_count,
+  };
+  return { ok: true, entry, found };
 }
 
 function cleanName(title) {
@@ -220,7 +356,11 @@ function displayName(addon, repoName) {
   return [fromToc, fromFolder, fromRepo].find((c) => c.length >= 3 && !GENERIC.test(c)) || addon.name;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { verifyRepo, addToCatalog, makeApi, displayName, CATEGORY_NAMES };

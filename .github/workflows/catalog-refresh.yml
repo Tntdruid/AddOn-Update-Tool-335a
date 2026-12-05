@@ -1,0 +1,60 @@
+name: Catalog refresh
+
+# Once a week (and on demand), rebuild the whole addon catalog from GitHub and open
+# a pull request when addons were added, removed or changed. Star counts and
+# descriptions alone don't count as a change.
+
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # The full rebuild makes ~1000 API calls; the script waits out rate limits.
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --omit=dev
+
+      - name: Rebuild the catalog
+        run: |
+          cp src/catalog/addons.json "$RUNNER_TEMP/before.json"
+          node tools/build-catalog.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Compare
+        id: diff
+        run: node tools/catalog-diff.js "$RUNNER_TEMP/before.json" src/catalog/addons.json > "$RUNNER_TEMP/catalog-diff.md"
+
+      - name: Keep the old file when nothing that matters changed
+        if: steps.diff.outputs.changed != 'true'
+        run: git checkout -- src/catalog/addons.json
+
+      - name: Open a pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: catalog/refresh
+          title: "Catalog refresh (${{ steps.diff.outputs.summary }})"
+          body-path: ${{ runner.temp }}/catalog-diff.md
+          commit-message: "Catalog refresh (${{ steps.diff.outputs.summary }})"
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          add-paths: src/catalog/addons.json
+          labels: catalog
+          delete-branch: true

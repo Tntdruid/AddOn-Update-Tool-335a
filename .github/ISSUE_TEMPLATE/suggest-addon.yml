@@ -1,0 +1,50 @@
+name: Suggest an addon
+description: Ask for a WoW 3.3.5a addon to be added to the catalog (the Browse tab in the app).
+title: "Add addon: "
+labels: ["addon-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A bot checks the addon automatically within a minute or two:
+        it must be a **public GitHub repository** with an addon whose `.toc` file says `## Interface: 30300`.
+        If it passes, a pull request is opened, and the addon appears in the app once the maintainer merges it.
+  - type: input
+    id: url
+    attributes:
+      label: Repository link
+      description: |
+        The GitHub link of the addon. A link to a branch or a folder also works,
+        e.g. `https://github.com/owner/repo/tree/wotlk` or `https://github.com/owner/module/tree/main/addon/MyAddon`.
+      placeholder: https://github.com/owner/MyAddon
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Where it should be listed under Browse.
+      options:
+        - Let the bot decide
+        - Unit frames
+        - Action bars
+        - Bags & inventory
+        - Boss mods & raiding
+        - Combat & DPS
+        - Professions & economy
+        - Quests & leveling
+        - PvP
+        - Class & rotation
+        - Transmog & cosmetics
+        - Maps & navigation
+        - Interface & UI
+        - Libraries
+        - Other
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Optional, e.g. which server it is made for or what it depends on.

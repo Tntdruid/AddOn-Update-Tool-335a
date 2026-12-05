@@ -50,6 +50,10 @@ Get `AddonUpdateTool-x.y.z-portable.exe` from [Releases](https://github.com/Tntd
 
 The tool stores its state in `AddonUpdateTool.json` next to `Wow.exe` and its backups in `Interface/AddOns.backups`. SavedVariables (`WTF/`) are never touched.
 
+## Suggest an addon
+
+Missing an addon under **Browse**? [Open a "Suggest an addon" issue](https://github.com/Tntdruid/AddOn-Update-Tool-335a/issues/new?template=suggest-addon.yml) with its GitHub link. A bot checks it within a couple of minutes: the addon needs a `.toc` with `## Interface: 30300`. If it passes, the bot opens a pull request, and once that is merged the addon appears in the app without an update. If it doesn't pass, the bot replies with the reason.
+
 ## Development
 
 ```powershell
@@ -73,3 +77,10 @@ $env:GITHUB_TOKEN = gh auth token; node tools/build-catalog.js
 ```
 
 The script searches GitHub for 3.3.5a addons and keeps only repos whose main addon has `## Interface: 30300`. It uses the same folder detection as the app. To force-include or exclude repos, or to override names and categories, edit `tools/catalog-config.json`.
+
+GitHub Actions keeps the catalog up to date in two ways:
+
+- **Catalog request** (`.github/workflows/catalog-request.yml`): on a "Suggest an addon" issue, it runs `node tools/build-catalog.js --add <link>`, comments the result, and opens a pull request that closes the issue.
+- **Catalog refresh** (`.github/workflows/catalog-refresh.yml`): every Monday, and on demand from the Actions tab, it rebuilds the whole catalog. It opens a pull request only when addons were added, removed or changed. Star counts and descriptions alone don't count.
+
+Nothing reaches `main` until a maintainer merges the pull request.

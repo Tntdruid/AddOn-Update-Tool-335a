@@ -9,7 +9,11 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ## [Unreleased]
 
+### ✨ New
+- **Suggest an addon.** Anyone can open a "Suggest an addon" issue with a GitHub link. A bot checks it with the app's own install logic, replies with the result, and opens a pull request that adds it to the catalog. Merged additions show up under *Browse* without an app update.
+
 ### 🧰 For contributors
+- `tools/build-catalog.js --add <link>` verifies and adds a single addon. A weekly GitHub Actions job rebuilds the whole catalog and opens a pull request with what was added, removed or changed. Repos that fail to load during a rebuild keep their previous entry instead of dropping out.
 - The build tools no longer use vulnerable versions of `tar` (17 Dependabot alerts) or `cross-spawn`. `tar` is lifted to 8.1.2 with an npm override, because electron-builder and node-gyp only allow 7.x, so Dependabot couldn't update it. `cross-spawn` 7.1.2 came from Dependabot. Both only affect the tooling that builds the exe; the app itself was never affected.
 
 ---

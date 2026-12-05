@@ -1,0 +1,75 @@
+name: Catalog request
+
+# Runs when someone opens (or edits) a "Suggest an addon" issue. The addon is
+# verified with the app's own install logic; when it passes, a pull request adds it
+# to the catalog and the issue gets a comment. Nothing reaches main until the
+# maintainer merges the pull request.
+
+on:
+  issues:
+    # Not "labeled": the template's label arrives together with "opened" and would run twice.
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: catalog-request-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'addon-request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --omit=dev
+
+      # The issue text is untrusted: it is passed only through environment variables.
+      - name: Verify the addon
+        id: req
+        run: node tools/catalog-request.js
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Open a pull request
+        id: pr
+        if: steps.req.outputs.ok == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: catalog/issue-${{ github.event.issue.number }}
+          title: ${{ steps.req.outputs.title }}
+          body-path: ${{ runner.temp }}/catalog-pr.md
+          commit-message: "${{ steps.req.outputs.title }} (#${{ github.event.issue.number }})"
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          add-paths: |
+            src/catalog/addons.json
+            tools/catalog-config.json
+          labels: catalog
+          delete-branch: true
+
+      - name: Comment on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          OK: ${{ steps.req.outputs.ok }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+        run: |
+          body="$RUNNER_TEMP/catalog-comment.md"
+          if [ -n "$PR_URL" ]; then printf '\n\nPull request: %s\n' "$PR_URL" >> "$body"; fi
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+          if [ "$OK" = "true" ]; then
+            gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label needs-info || true
+          else
+            gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label needs-info
+          fi
