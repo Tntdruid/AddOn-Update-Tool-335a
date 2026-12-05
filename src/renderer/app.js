@@ -202,6 +202,7 @@ function renderSettings() {
   $('#view-settings').innerHTML = `<div class="settings">
     <h3>About</h3>
     <p>AddOn Update Tool 3.3.5a · v${esc(s.version || '')} <span id="appUpdateStatus" class="sub">${esc(appUpdateStatusText())}</span></p>
+    ${s.settingsFile ? `<p class="sub">Settings are saved in <code>${esc(s.settingsFile)}</code>${/AddonUpdateTool\.settings\.json$/i.test(s.settingsFile) ? ' (next to the app, so they move with it).' : ' (the app\'s own folder isn\'t writable, so they live in your user profile instead).'} Access tokens are kept in Windows Credential Manager.</p>` : ''}
     <div class="inline"><button class="btn" data-act="app-check">Check for updates</button>
       <button class="btn ghost" data-act="open" data-url="${esc(s.repoUrl)}">GitHub repository</button>
       <button class="btn ghost" data-act="open" data-url="${esc(s.repoUrl)}/releases">Releases</button>
@@ -217,7 +218,7 @@ function renderSettings() {
     <label class="check"><input type="checkbox" data-setting="closeOnLaunch" ${s.closeOnLaunch ? 'checked' : ''} /> Close this app when starting WoW</label>
     <label class="check"><input type="checkbox" data-setting="checkAppUpdates" ${s.checkAppUpdates ? 'checked' : ''} /> Check for new versions of this app on start</label>
     <h3>Access tokens</h3>
-    <p>Optional. Without a token GitHub allows 60 API requests/hour (update checks are cached, so this is usually enough). A token with no scopes raises it to 5000 and allows private repos. Tokens are encrypted with Windows DPAPI.</p>
+    <p>Optional. Without a token GitHub allows 60 API requests/hour (update checks are cached, so this is usually enough). A token with no scopes raises it to 5000 and allows private repos. Tokens are stored in Windows Credential Manager, not in the settings file.</p>
     ${['github.com', 'gitlab.com', 'codeberg.org']
       .map(
         (h) => `<div class="field"><label>${h}${has(h) ? ' · saved ✓' : ''}</label>

@@ -9,12 +9,28 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 
 ## [Unreleased]
 
+---
+
+## [0.6.0] — 2026-12-05
+
+> **Lighter, faster, portable.** The app is now a single ~7 MB exe that starts quickly and keeps its settings next to itself. It used to be a ~110 MB Electron app. It looks and works the same, and anyone can now suggest addons for the catalog.
+
 ### ✨ New
+- **A much smaller, faster app.** It is built with Tauri on the WebView2 that comes with Windows 10 and 11, instead of Electron. The download drops from ~110 MB to ~7 MB, and it starts quickly because it no longer unpacks itself on every start. The look and every feature are unchanged.
+- **Portable settings.** Settings are saved in `AddonUpdateTool.settings.json` next to the exe, so the folder carries them. If the exe sits in a folder that isn't writable, they go to `%APPDATA%` instead. *Settings → About* shows where they are.
+- **Your settings come along.** The first time you start it, your WoW folder and preferences are moved over from the previous version.
+- **Access tokens in Windows Credential Manager**, never in a file.
 - **Suggest an addon.** Anyone can open a "Suggest an addon" issue with a GitHub link. A bot checks it with the app's own install logic, replies with the result, and opens a pull request that adds it to the catalog. Merged additions show up under *Browse* without an app update.
 
+### ⚠️ Good to know
+- Tokens saved in version 0.5 or older can't be moved (the old app encrypted them with its own key). The app says which ones; save them again under *Settings*.
+- If Windows reports that WebView2 is missing (rare on Windows 10/11), install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) from Microsoft.
+
 ### 🧰 For contributors
+- Electron and electron-builder are gone: the project went from 287 to 11 npm packages, with 0 known vulnerabilities. The app logic lives in `src/app/backend.js`. A small Tauri bridge runs it in the webview with shims for `node:fs`/`node:path`, and `src-tauri/` holds a minimal Rust shell. The core's install and update test suites also run through those shims.
+- Releases are built by GitHub Actions on Windows with Rust. Pull requests get the exe as an artifact to try.
 - `tools/build-catalog.js --add <link>` verifies and adds a single addon. A weekly GitHub Actions job rebuilds the whole catalog and opens a pull request with what was added, removed or changed. Repos that fail to load during a rebuild keep their previous entry instead of dropping out.
-- The build tools no longer use vulnerable versions of `tar` (17 Dependabot alerts) or `cross-spawn`. `tar` is lifted to 8.1.2 with an npm override, because electron-builder and node-gyp only allow 7.x, so Dependabot couldn't update it. `cross-spawn` 7.1.2 came from Dependabot. Both only affect the tooling that builds the exe; the app itself was never affected.
+- Dependabot fixes for the old Electron build tools (`tar`, `cross-spawn`, `minimatch`) landed before Electron was removed. They never affected the app itself.
 
 ---
 
@@ -147,7 +163,10 @@ Downloads are on the <a href="https://github.com/Tntdruid/AddOn-Update-Tool-335a
 ### 🧰 For contributors
 - GitHub Actions run the tests on every push and build a portable `.exe` release for every `v*` tag.
 
-[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.2...v0.6.0
+[0.5.2]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Tntdruid/AddOn-Update-Tool-335a/compare/v0.3.0...v0.4.0

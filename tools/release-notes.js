@@ -39,7 +39,7 @@ function releaseNotes(changelog, version, opts = {}) {
   const compare = new RegExp(`^\\[${escapeRe(v)}\\]:\\s*(\\S+)`, 'm').exec(changelog);
   const footer = [
     '---',
-    `**Download:** \`AddonUpdateTool-${v}-portable.exe\` below. No installation needed; Windows may show a SmartScreen warning because the exe is unsigned.`,
+    `**Download:** \`AddonUpdateTool-${v}-portable.exe\` below. No installation needed (it uses WebView2, which comes with Windows 10/11). Windows may show a SmartScreen warning because the exe is unsigned.`,
   ];
   if (compare && /\/compare\//.test(compare[1])) footer.push(`**Full changelog:** ${compare[1]}`);
   return `${body}\n\n${footer.join('\n\n')}\n`;

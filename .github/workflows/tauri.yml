@@ -1,0 +1,38 @@
+name: Tauri build
+
+# Builds the app's exe for pull requests (and on demand) and uploads it as an
+# artifact, so a change can be tried before it is released. Releases are built by
+# build.yml when a v* tag is pushed.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - run: npm ci
+      - run: npm test
+      - run: npx tauri build
+      - name: Exe size
+        shell: bash
+        run: ls -la src-tauri/target/release/*.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AddonUpdateTool-tauri
+          path: src-tauri/target/release/AddonUpdateTool.exe
+          if-no-files-found: error
