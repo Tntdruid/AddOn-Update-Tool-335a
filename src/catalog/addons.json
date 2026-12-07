@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T07:34:10.071Z",
+  "generated": "2026-12-07T15:40:47.702Z",
   "interface": 30300,
   "addons": [
     {
@@ -104,7 +104,7 @@
       "category": "Professions & economy",
       "description": "Accountant Classic is a lightweight economy tracker that records where your money comes from and where it goes.",
       "author": "darhanger",
-      "stars": 5
+      "stars": 6
     },
     {
       "name": "Ace3",
@@ -146,7 +146,7 @@
       "category": "Transmog & cosmetics",
       "description": "Portable one-script AzerothCore 3.3.5a server with an admin TUI, plus open-source player housing (garrison), jukebox, shop and bot-manager addons that need no core changes or client patch.",
       "author": "catastrophic-impact",
-      "stars": 8
+      "stars": 11
     },
     {
       "name": "ActionCam",
@@ -332,7 +332,7 @@
       "category": "Professions & economy",
       "description": "Auctionator for World of Warcraft - Wrath of the Lich King (3.3.5a)",
       "author": "alchem1ster",
-      "stars": 63
+      "stars": 62
     },
     {
       "name": "Auctionator_Price_Database",
@@ -516,7 +516,7 @@
       "category": "Professions & economy",
       "description": "A faithful backport of the Mists of Pandaria Black Market Auction House assets and functionality to AzerothCore 3.3.5 using the Eluna Lua engine",
       "author": "Youpeoples",
-      "stars": 37
+      "stars": 38
     },
     {
       "name": "Bloody Mask rev 1.0.2",
@@ -607,8 +607,8 @@
       "stars": 6
     },
     {
-      "name": "Carbonite 3.34",
-      "url": "https://github.com/DevScarabyte/Carbonite-3.3.5a-Remastered",
+      "name": "Carbonite 3.34c9",
+      "url": "https://github.com/anzz1/Carbonite-3.3.5",
       "folders": [
         "Carbonite",
         "CarboniteItems",
@@ -616,9 +616,9 @@
         "CarboniteTransfer"
       ],
       "category": "Maps & navigation",
-      "description": "Use updated carbonite code to fix bugs for 3.3.5a addon (for private servers)",
-      "author": "DevScarabyte",
-      "stars": 30
+      "description": "",
+      "author": "anzz1",
+      "stars": 5
     },
     {
       "name": "cargBags_Nivaya: RealUI",
@@ -652,7 +652,7 @@
       "category": "Unit frames",
       "description": "A World of Warcraft raid frame addon",
       "author": "NoM0Re",
-      "stars": 22
+      "stars": 23
     },
     {
       "name": "Chatter",
@@ -747,7 +747,7 @@
       "category": "Action bars",
       "description": "ConsolePort for World of Warcraft - Wrath of The Lich King (3.3.5a)",
       "author": "leoaviana",
-      "stars": 193
+      "stars": 194
     },
     {
       "name": "ConsoleXP by leoaviana",
@@ -878,7 +878,7 @@
       "category": "Quests & leveling",
       "description": "In-game world editor for AzerothCore 3.3.5a: NPCs, looks, combat, paths, shops, quests and objects from /dev. Server module + client addon. Made by ilusixn.",
       "author": "ilusixn",
-      "stars": 8
+      "stars": 9
     },
     {
       "name": "DialogKeyWrath",
@@ -968,7 +968,7 @@
       "category": "Interface & UI",
       "description": "Retail-inspired modular UI addon for WoW 3.3.5a (WotLK).",
       "author": "NeticSoul",
-      "stars": 227
+      "stars": 235
     },
     {
       "name": "DragonUI AddOnSkins",
@@ -990,7 +990,7 @@
       "category": "Interface & UI",
       "description": "Support module for DragonUI (WoW 3.3.5a / WotLK) — faithfully downported Dragonflight UI panels from NewEra. Includes a custom Character panel + client-side Equipment Manager with /gearset.",
       "author": "ghbset",
-      "stars": 50
+      "stars": 51
     },
     {
       "name": "DressMe",
@@ -1023,7 +1023,7 @@
       "category": "Other",
       "description": "Long-term AzerothCore WotLK progression overhaul with gear attunement, permanent stat growth, a graphical Client Companion, and optional Playerbots integration.",
       "author": "vibecoder99-cmd",
-      "stars": 18
+      "stars": 19
     },
     {
       "name": "Eclipse Bar",
@@ -1415,13 +1415,13 @@
     },
     {
       "name": "FarmHud",
-      "url": "https://github.com/Xurkon/FarmHud",
+      "url": "https://github.com/Sattva-108/FarmHud",
       "folders": [
         "FarmHud"
       ],
-      "category": "Maps & navigation",
-      "description": "FarmHud addon rewrite for WoW 3.3.5a Project Ascension - Turns minimap into a HUD for gathering resources.",
-      "author": "Xurkon",
+      "category": "Interface & UI",
+      "description": "3.3.5 addon for herbalism / mining HUD.",
+      "author": "Sattva-108",
       "stars": 3
     },
     {
@@ -1523,7 +1523,7 @@
       "category": "Maps & navigation",
       "description": "GatherMate with a pre-filled node database for WotLK 3.3.5a — herbs, ore, fishing pools, and treasure pinned on your map and minimap.",
       "author": "stevemcqueenz",
-      "stars": 12
+      "stars": 15
     },
     {
       "name": "GatherMate2",
@@ -1740,7 +1740,7 @@
       "category": "Quests & leveling",
       "description": "Immersive questing addon for World of Warcraft (WotLK-3.3.5a Backport)",
       "author": "s0h2x",
-      "stars": 68
+      "stars": 69
     },
     {
       "name": "Instance Spell Collector",
@@ -1762,7 +1762,7 @@
       "category": "Other",
       "description": "InternalCooldowns tracks procs from your gear for WoW 3.3.5a",
       "author": "darhanger",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "iTargetingFrames",
@@ -1795,6 +1795,17 @@
       "category": "Other",
       "description": "Raid comp planner + LFM spammer for WoW 3.3.5a (Warmane)",
       "author": "JohnnyL1993",
+      "stars": 3
+    },
+    {
+      "name": "Journal: Gear Guide",
+      "url": "https://github.com/EvilTactician/JournalGearGuide",
+      "folders": [
+        "JournalGearGuide"
+      ],
+      "category": "Quests & leveling",
+      "description": "A World of Warcraft 3.3.5a addon that adds a Gear tab to the Journal Addon (from the mod-forever-journal module), for AzerothCore realms running mod-individual-progression.",
+      "author": "EvilTactician",
       "stars": 3
     },
     {
@@ -1840,7 +1851,7 @@
       "category": "Interface & UI",
       "description": "Show you your current FPS and the current Latency (or Lag) that you are experiencing.",
       "author": "darhanger",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "Leatrix Maps",
@@ -2100,7 +2111,7 @@
     },
     {
       "name": "MogIt",
-      "url": "https://github.com/ZhengPeiRu21/transmog-addons",
+      "url": "https://github.com/Skrylas/MogIt-WotLK",
       "folders": [
         "MogIt",
         "MogIt_Accessories",
@@ -2111,13 +2122,12 @@
         "MogIt_Other",
         "MogIt_Plate",
         "MogIt_Ranged",
-        "MogIt_TwoHanded",
-        "transmogTip"
+        "MogIt_TwoHanded"
       ],
       "category": "Transmog & cosmetics",
-      "description": "Transmog Catalogue Addons for WotLK",
-      "author": "ZhengPeiRu21",
-      "stars": 32
+      "description": "The transmogrification addon MogIt backported to Wrath of the Lich King.",
+      "author": "Skrylas",
+      "stars": 17
     },
     {
       "name": "MoveAnything",
@@ -2285,7 +2295,7 @@
       "category": "Bags & inventory",
       "description": "The definitive inventory management addon for WoW 3.3.5a. Features smart categorization, stable sorting, and offline bank access.",
       "author": "Zendevve",
-      "stars": 24
+      "stars": 23
     },
     {
       "name": "OPlates",
@@ -2333,15 +2343,15 @@
       "stars": 16
     },
     {
-      "name": "Plate Buffs",
-      "url": "https://github.com/bkader/PlateBuffs_WoTLK",
+      "name": "PlateBuffs",
+      "url": "https://github.com/KhalGH/PlateBuffs-WoTLK",
       "folders": [
         "PlateBuffs"
       ],
-      "category": "Unit frames",
-      "description": "The last and final version of the addon backported to WoTLK.",
-      "author": "bkader",
-      "stars": 24
+      "category": "Other",
+      "description": "Backported Addon for WoW 3.3.5a",
+      "author": "KhalGH",
+      "stars": 23
     },
     {
       "name": "PlateCastBar",
@@ -2499,14 +2509,14 @@
     },
     {
       "name": "Profession Capper",
-      "url": "https://github.com/SamuelLira99/Profession-Capper",
+      "url": "https://github.com/DarkChimu/Improved-Profession-Capper",
       "folders": [
         "Profession_Capper"
       ],
       "category": "Professions & economy",
       "description": "World of Warcraft(3.3.5) addon that shows the easiest way to level a crafting profession to its cap (450)",
-      "author": "SamuelLira99",
-      "stars": 20
+      "author": "DarkChimu",
+      "stars": 4
     },
     {
       "name": "pw_unitframes",
@@ -2528,7 +2538,7 @@
       "category": "Other",
       "description": "3.3.5 Quartz addon that supports auto and melee swing timers simultaneously",
       "author": "gareth-charles",
-      "stars": 4
+      "stars": 3
     },
     {
       "name": "Quest Radar",
@@ -2553,15 +2563,15 @@
       "stars": 3
     },
     {
-      "name": "Questie v11.6.0",
-      "url": "https://github.com/Javilico92/Questie-335",
+      "name": "Questie-335 v10.1.0-335",
+      "url": "https://github.com/Aldori15/Questie",
       "folders": [
         "Questie-335"
       ],
       "category": "Quests & leveling",
-      "description": "WoW Classic quest helper for version 3.3.5a",
-      "author": "Javilico92",
-      "stars": 6
+      "description": "Questie-335: Fork of the WoW Classic quest helper for version 3.3.5a built to work alongside AzerothCore.",
+      "author": "Aldori15",
+      "stars": 75
     },
     {
       "name": "Questie-335-Epoch v9.6.0-335",
@@ -2597,7 +2607,7 @@
       "category": "Quests & leveling",
       "description": "Questie-335 for AzerothCore with mod-individual-progression: quest data that follows the progression stages, made to work with AzerothQuest.",
       "author": "Tntdruid",
-      "stars": 0
+      "stars": 1
     },
     {
       "name": "QuestLogZones",
@@ -2657,14 +2667,14 @@
     },
     {
       "name": "Raid Browser",
-      "url": "https://github.com/Ostoic/RaidBrowser",
+      "url": "https://github.com/MassCraxx/RaidBrowser",
       "folders": [
         "RaidBrowser"
       ],
       "category": "Boss mods & raiding",
-      "description": "Bringing LFR to Wrath of the Lich King (Non-Classic)",
-      "author": "Ostoic",
-      "stars": 48
+      "description": "Bringing LFR to Wrath of the Lich King",
+      "author": "MassCraxx",
+      "stars": 6
     },
     {
       "name": "Raid Events",
@@ -2772,7 +2782,7 @@
       "category": "Quests & leveling",
       "description": "A backport of the addon made by RestedXP/RXPGuides to the 3.3.5 version of WoW-WotLK",
       "author": "PottedSalame",
-      "stars": 21
+      "stars": 22
     },
     {
       "name": "Ret Rotation",
@@ -2975,7 +2985,7 @@
       "category": "Combat & DPS",
       "description": "Skada for WoTLK, Revisited. If you have issues, suggestions or ideas, feel free to use GitHub issues or to report them on Discord.",
       "author": "bkader",
-      "stars": 147
+      "stars": 146
     },
     {
       "name": "SlyBars",
@@ -3162,7 +3172,7 @@
       "category": "Bags & inventory",
       "description": "Retail-style slot-based transmog for AzerothCore: account-wide collection, transmog window addon, sets, outfits, collect on loot/disenchant",
       "author": "buildthehomelab",
-      "stars": 7
+      "stars": 8
     },
     {
       "name": "Transmoggy",
@@ -3195,7 +3205,18 @@
       "category": "Transmog & cosmetics",
       "description": "Transmorpher is a full client-side appearance and morphing suite for World of Warcraft: Wrath of the Lich King 3.3.5a",
       "author": "Kirazul",
-      "stars": 36
+      "stars": 35
+    },
+    {
+      "name": "Tremor Watch",
+      "url": "https://github.com/BannZay/TremorWatch",
+      "folders": [
+        "TremorWatch"
+      ],
+      "category": "Class & rotation",
+      "description": "Tremor Totem pulse tracker for WoW 3.3.5a: icon, countdown and sound alerts for enemy and allied totems.",
+      "author": "BannZay",
+      "stars": 4
     },
     {
       "name": "TrinketCDs",
@@ -3228,7 +3249,7 @@
       "category": "Other",
       "description": "TurboPlates for 3.3.5a WOTLK client",
       "author": "esurm",
-      "stars": 5
+      "stars": 6
     },
     {
       "name": "UltimateLoot",
@@ -3321,17 +3342,20 @@
     },
     {
       "name": "WeakAuras",
-      "url": "https://github.com/Bunny67/WeakAuras-WotLK",
+      "url": "https://github.com/NoM0Re/WeakAuras-WotLK",
       "folders": [
         "WeakAuras",
+        "APIDocumentation",
         "WeakAurasArchive",
         "WeakAurasModelPaths",
-        "WeakAurasOptions"
+        "WeakAurasOptions",
+        "WeakAurasStopMotion",
+        "WeakAurasTemplates"
       ],
       "category": "Combat & DPS",
       "description": "World of Warcraft addon that provides a powerful framework to display customizable graphics on your screen.",
-      "author": "Bunny67",
-      "stars": 184
+      "author": "NoM0Re",
+      "stars": 123
     },
     {
       "name": "What's Training? WotLK",
@@ -3412,7 +3436,7 @@
       "category": "Other",
       "description": "Native controller support intended for use with personal Azerothcore WotLK servers",
       "author": "Oddity-git",
-      "stars": 19
+      "stars": 20
     },
     {
       "name": "WowSimsExporter v2.3 WOTLK",
@@ -3423,18 +3447,18 @@
       "category": "Other",
       "description": "An exporter addon for World Of Warcraft: WotLK 3.3.5. Sim at https://poli93.github.io/wotlk/",
       "author": "napnapnapnap",
-      "stars": 9
+      "stars": 10
     },
     {
       "name": "xCT+",
-      "url": "https://github.com/Barsoomx/xCT_Plus_wotlk",
+      "url": "https://github.com/hypopheria2k/xCT_Plus_wotlk",
       "folders": [
         "xCT+"
       ],
       "category": "Other",
-      "description": "xCT+ 3.7.1 backport",
-      "author": "Barsoomx",
-      "stars": 15
+      "description": "xCT+ Mists of Pandiara 5.4.8, backport to WotLK 3.3.5a. Remastered Version 3.8.0+",
+      "author": "hypopheria2k",
+      "stars": 8
     },
     {
       "name": "XP Rate Control",
