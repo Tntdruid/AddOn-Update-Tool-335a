@@ -2,7 +2,7 @@
 
 # AddOn Update Tool 3.3.5a
 
-A desktop app that keeps World of Warcraft **3.3.5a (WotLK)** addons up to date from GitHub, GitLab and Gitea/Codeberg. It is a modern take on [alchem1ster/AddOns-Update-Tool](https://github.com/alchem1ster/AddOns-Update-Tool).
+A desktop app that keeps World of Warcraft **3.3.5a (WotLK Azerothcore)** addons up to date from GitHub, GitLab and Gitea/Codeberg. It is a modern take on [alchem1ster/AddOns-Update-Tool](https://github.com/alchem1ster/AddOns-Update-Tool).
 
 <p align="center"><img src="assets/screenshots/managed.png" alt="Managed addons with available updates" width="900" /></p>
 
