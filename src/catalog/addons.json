@@ -1876,6 +1876,17 @@
       "stars": 61
     },
     {
+      "name": "LfgFilter",
+      "url": "https://github.com/Tntdruid/mod-lfg-filter",
+      "folders": [
+        "LfgFilter"
+      ],
+      "category": "Interface & UI",
+      "description": "AzerothCore module: players choose which dungeons the Dungeon Finder may send them to, also in Random Dungeon. With an in-game addon.",
+      "author": "Tntdruid",
+      "stars": 0
+    },
+    {
       "name": "Lib: Compat-1.0",
       "url": "https://github.com/bkader/LibCompat-1.0",
       "folders": [
