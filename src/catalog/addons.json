@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T10:14:43.177Z",
+  "generated": "2026-12-14T21:07:59.649Z",
   "interface": 30300,
   "addons": [
     {
@@ -403,7 +403,7 @@
       "category": "Quests & leveling",
       "description": "Quest guide addon for WoW 3.3.5a and AzerothCore (under development)",
       "author": "Tntdruid",
-      "stars": 0
+      "stars": 1
     },
     {
       "name": "Bagnon",
@@ -729,7 +729,7 @@
       "category": "Unit frames",
       "description": "",
       "author": "RomanSpector",
-      "stars": 43
+      "stars": 44
     },
     {
       "name": "Console Port LK",
@@ -826,7 +826,7 @@
       "category": "Boss mods & raiding",
       "description": "DBM for Warmane (Icecrown, Lordaeron, Frostmourne, Onyxia)",
       "author": "Zidras",
-      "stars": 239
+      "stars": 240
     },
     {
       "name": "Death Recap",
@@ -837,7 +837,7 @@
       "category": "Other",
       "description": "DeathRecap addon for 3.3.5",
       "author": "5Buttons",
-      "stars": 4
+      "stars": 5
     },
     {
       "name": "DefileAlert",
@@ -968,7 +968,7 @@
       "category": "Interface & UI",
       "description": "Retail-inspired modular UI addon for WoW 3.3.5a (WotLK).",
       "author": "NeticSoul",
-      "stars": 235
+      "stars": 239
     },
     {
       "name": "DragonUI AddOnSkins",
@@ -1057,7 +1057,7 @@
       "category": "Interface & UI",
       "description": "ElvUI for World of Warcraft - Wrath of the Lich King (3.3.5a)",
       "author": "ElvUI-WotLK",
-      "stars": 490
+      "stars": 489
     },
     {
       "name": "ElvUI AddOn Skins",
@@ -1537,14 +1537,14 @@
       "stars": 5
     },
     {
-      "name": "GearScoreLite: Reborn",
-      "url": "https://github.com/Arcitec/GearScoreLite_Reborn",
+      "name": "GearScoreLite",
+      "url": "https://github.com/Barsoomx/GearScoreLite",
       "folders": [
         "GearScoreLite"
       ],
-      "category": "Other",
-      "description": "Helps you quickly and easily judge a player's level of gear. WoW 3.3.5.",
-      "author": "Arcitec",
+      "category": "Interface & UI",
+      "description": "GearScoreLite 3.3.5 fix for elvui, inspect frames and disabled in-combat mouseover inspects",
+      "author": "Barsoomx",
       "stars": 16
     },
     {
@@ -1578,7 +1578,7 @@
       "category": "PvP",
       "description": "Backport of GladiusEx to WotLK.",
       "author": "ManneN1",
-      "stars": 13
+      "stars": 14
     },
     {
       "name": "GM MINI BAR[WotLK-AzerothCore]",
@@ -1639,7 +1639,7 @@
       "category": "Other",
       "description": "Guild progression for solo play on AzerothCore 3.3.5a: guild levels and perks, work orders, recruitable units and a mission table, with a client addon.",
       "author": "g7138580",
-      "stars": 7
+      "stars": 8
     },
     {
       "name": "Halion Helper",
@@ -1706,7 +1706,7 @@
       "category": "Combat & DPS",
       "description": "Raid cooldowns addon for 3.3.5a",
       "author": "Homerocker",
-      "stars": 20
+      "stars": 21
     },
     {
       "name": "HUI",
@@ -1718,7 +1718,7 @@
       "category": "Interface & UI",
       "description": "Complete UI for WotLK 3.3.5a",
       "author": "helinhof",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "IdTip",
@@ -1806,7 +1806,7 @@
       "category": "Quests & leveling",
       "description": "A World of Warcraft 3.3.5a addon that adds a Gear tab to the Journal Addon (from the mod-forever-journal module), for AzerothCore realms running mod-individual-progression.",
       "author": "EvilTactician",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "Kader's Raid Utilities",
@@ -1917,7 +1917,7 @@
       "category": "Other",
       "description": "An AzerothCore (WotLK 3.3.5a) module and addon: a codex of Azeroth's lore that fills in as you play.",
       "author": "g7138580",
-      "stars": 10
+      "stars": 11
     },
     {
       "name": "Lorti UI",
@@ -1928,7 +1928,7 @@
       "category": "Interface & UI",
       "description": "Lorti UI for 3.3.5",
       "author": "Noriaela",
-      "stars": 8
+      "stars": 9
     },
     {
       "name": "LoseControl",
@@ -2204,7 +2204,7 @@
       "category": "Other",
       "description": "Netherbot wow addon is tool for NPCBots for TrinityCore and AzerothCore 3.3.5, to help you play with npcbots.",
       "author": "NetherstormX",
-      "stars": 91
+      "stars": 90
     },
     {
       "name": "Nicemage",
@@ -2320,6 +2320,17 @@
       "stars": 5
     },
     {
+      "name": "Opulent Casting Bars",
+      "url": "https://github.com/Drakensangs/OpulentCastingBars-WotLK",
+      "folders": [
+        "!!!!OpulentCastingBars"
+      ],
+      "category": "Other",
+      "description": "World of Warcraft Wrath of the Lich King 3.3.5a addon that adds 42 animated cast bar styles and several cast bar options.",
+      "author": "Drakensangs",
+      "stars": 3
+    },
+    {
       "name": "PallyPower",
       "url": "https://github.com/NoM0Re/PallyPower-Improved-3.3.5",
       "folders": [
@@ -2342,6 +2353,17 @@
       "stars": 6
     },
     {
+      "name": "pfQuest [BETA]",
+      "url": "https://github.com/moshoutegong/pfQuest-CoA-ArdenWoW",
+      "folders": [
+        "pfQuest"
+      ],
+      "category": "Other",
+      "description": "WoW 3.3.5a pfQuest Chinese enhanced edition for Conquest of Azeroth (CoA v1.5.1+) & ArdenWoW",
+      "author": "moshoutegong",
+      "stars": 3
+    },
+    {
       "name": "pfQuest Reforged",
       "url": "https://github.com/stevemcqueenz/pfQuest-Reforged",
       "branch": "awesome-wotlk-worldapi",
@@ -2362,7 +2384,7 @@
       "category": "Other",
       "description": "Backported Addon for WoW 3.3.5a",
       "author": "KhalGH",
-      "stars": 23
+      "stars": 24
     },
     {
       "name": "PlateCastBar",
@@ -2395,7 +2417,7 @@
       "category": "Other",
       "description": "AzerothCore player housing: a private copy of GM Island to build on, with collectible furnishings and buildings.",
       "author": "dudemcbro",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "Playerbot Chat Hide",
@@ -2483,7 +2505,7 @@
       "category": "Action bars",
       "description": "Actionbar Addon 3.3.5",
       "author": "s0h2x",
-      "stars": 53
+      "stars": 54
     },
     {
       "name": "pretty_lootalert",
@@ -2527,7 +2549,7 @@
       "category": "Professions & economy",
       "description": "World of Warcraft(3.3.5) addon that shows the easiest way to level a crafting profession to its cap (450)",
       "author": "DarkChimu",
-      "stars": 4
+      "stars": 5
     },
     {
       "name": "pw_unitframes",
@@ -2574,7 +2596,7 @@
       "stars": 3
     },
     {
-      "name": "Questie-335 v10.1.0-335",
+      "name": "Questie-335 v10.1.1-335",
       "url": "https://github.com/Aldori15/Questie",
       "folders": [
         "Questie-335"
@@ -2618,7 +2640,7 @@
       "category": "Quests & leveling",
       "description": "Questie-335 for AzerothCore with mod-individual-progression: quest data that follows the progression stages, made to work with AzerothQuest.",
       "author": "Tntdruid",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "QuestLogZones",
@@ -2854,13 +2876,12 @@
       "name": "SarychUI",
       "url": "https://github.com/sarych3vlad/SarychUI",
       "folders": [
-        "SarychUI",
-        "SarychUI_WoWCircle"
+        "SarychUI"
       ],
       "category": "Interface & UI",
       "description": "Modular UI framework for WoW 3.3.5a",
       "author": "sarych3vlad",
-      "stars": 12
+      "stars": 13
     },
     {
       "name": "Season Pass UI",
@@ -2928,7 +2949,7 @@
       "category": "Other",
       "description": "A World of Warcraft 3.3.5 addon to manage Soul Shards automatically.",
       "author": "andreash-dev",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "SharedMedia",
@@ -3366,7 +3387,7 @@
       "category": "Combat & DPS",
       "description": "World of Warcraft addon that provides a powerful framework to display customizable graphics on your screen.",
       "author": "NoM0Re",
-      "stars": 123
+      "stars": 125
     },
     {
       "name": "What's Training? WotLK",
@@ -3469,7 +3490,7 @@
       "category": "Other",
       "description": "xCT+ Mists of Pandiara 5.4.8, backport to WotLK 3.3.5a. Remastered Version 3.8.0+",
       "author": "hypopheria2k",
-      "stars": 8
+      "stars": 9
     },
     {
       "name": "XP Rate Control",
@@ -3502,7 +3523,7 @@
       "category": "Quests & leveling",
       "description": "An attempt to Remaster ZygorGuides in a more modernized way, while retaining the soul of the addon.",
       "author": "ErebusAres",
-      "stars": 93
+      "stars": 92
     }
   ]
 }
