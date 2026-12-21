@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T21:07:59.649Z",
+  "generated": "2026-12-21T04:28:18.938Z",
   "interface": 30300,
   "addons": [
     {
@@ -71,7 +71,7 @@
       "category": "Bags & inventory",
       "description": "Master Loot, Raid Warnings, Loot History, MS Changes and LFG Spammer.",
       "author": "bkader",
-      "stars": 18
+      "stars": 19
     },
     {
       "name": "!KTracker",
@@ -652,7 +652,7 @@
       "category": "Unit frames",
       "description": "A World of Warcraft raid frame addon",
       "author": "NoM0Re",
-      "stars": 23
+      "stars": 24
     },
     {
       "name": "Chatter",
@@ -826,7 +826,7 @@
       "category": "Boss mods & raiding",
       "description": "DBM for Warmane (Icecrown, Lordaeron, Frostmourne, Onyxia)",
       "author": "Zidras",
-      "stars": 240
+      "stars": 242
     },
     {
       "name": "Death Recap",
@@ -968,7 +968,7 @@
       "category": "Interface & UI",
       "description": "Retail-inspired modular UI addon for WoW 3.3.5a (WotLK).",
       "author": "NeticSoul",
-      "stars": 239
+      "stars": 242
     },
     {
       "name": "DragonUI AddOnSkins",
@@ -1057,7 +1057,7 @@
       "category": "Interface & UI",
       "description": "ElvUI for World of Warcraft - Wrath of the Lich King (3.3.5a)",
       "author": "ElvUI-WotLK",
-      "stars": 489
+      "stars": 490
     },
     {
       "name": "ElvUI AddOn Skins",
@@ -1500,7 +1500,7 @@
       "category": "PvP",
       "description": "Lightweight & flex PvP UI for private servers WoW 3.3.5a",
       "author": "FrostAtom",
-      "stars": 9
+      "stars": 10
     },
     {
       "name": "GarbageProtector",
@@ -1523,7 +1523,7 @@
       "category": "Maps & navigation",
       "description": "GatherMate with a pre-filled node database for WotLK 3.3.5a — herbs, ore, fishing pools, and treasure pinned on your map and minimap.",
       "author": "stevemcqueenz",
-      "stars": 15
+      "stars": 16
     },
     {
       "name": "GatherMate2",
@@ -1537,14 +1537,14 @@
       "stars": 5
     },
     {
-      "name": "GearScoreLite",
-      "url": "https://github.com/Barsoomx/GearScoreLite",
+      "name": "GearScoreLite: Reborn",
+      "url": "https://github.com/Arcitec/GearScoreLite_Reborn",
       "folders": [
         "GearScoreLite"
       ],
-      "category": "Interface & UI",
-      "description": "GearScoreLite 3.3.5 fix for elvui, inspect frames and disabled in-combat mouseover inspects",
-      "author": "Barsoomx",
+      "category": "Other",
+      "description": "Helps you quickly and easily judge a player's level of gear. WoW 3.3.5.",
+      "author": "Arcitec",
       "stars": 16
     },
     {
@@ -1572,13 +1572,14 @@
     {
       "name": "GladiusEx",
       "url": "https://github.com/ManneN1/GladiusEx-WotLK",
+      "branch": "feature/wotlk-pvp-aura-durations",
       "folders": [
         "GladiusEx"
       ],
       "category": "PvP",
       "description": "Backport of GladiusEx to WotLK.",
       "author": "ManneN1",
-      "stars": 14
+      "stars": 15
     },
     {
       "name": "GM MINI BAR[WotLK-AzerothCore]",
@@ -1828,7 +1829,7 @@
       "category": "Other",
       "description": "WoTLK collection of addons turned into modules inside a single addon.",
       "author": "bkader",
-      "stars": 61
+      "stars": 62
     },
     {
       "name": "Kui Nameplates",
@@ -1862,7 +1863,7 @@
       "category": "Maps & navigation",
       "description": "3.3.5 backport of Leatrix Maps",
       "author": "5Buttons",
-      "stars": 13
+      "stars": 14
     },
     {
       "name": "Leatrix Plus [ALPHA]",
@@ -1972,7 +1973,7 @@
       "category": "Interface & UI",
       "description": "Lua-side companion for WoW 3.3.5a: garbage collection control, loading-screen event suppression, and shared APIs for addon authors. Works standalone or alongside wow_optimize.",
       "author": "suprepupre",
-      "stars": 56
+      "stars": 57
     },
     {
       "name": "LuxShoulderCam",
@@ -2353,7 +2354,7 @@
       "stars": 6
     },
     {
-      "name": "pfQuest [BETA]",
+      "name": "pfQuest [Arden定制版]",
       "url": "https://github.com/moshoutegong/pfQuest-CoA-ArdenWoW",
       "folders": [
         "pfQuest"
@@ -2417,7 +2418,7 @@
       "category": "Other",
       "description": "AzerothCore player housing: a private copy of GM Island to build on, with collectible furnishings and buildings.",
       "author": "dudemcbro",
-      "stars": 4
+      "stars": 6
     },
     {
       "name": "Playerbot Chat Hide",
@@ -2439,7 +2440,7 @@
       "category": "Other",
       "description": "A World of Warcraft WotLK 3.3.5a Addon for AzerothCore Private Servers that tracks gear score, iLvL, gear slots, specs, strategies, and raid composition for your entire playerbot roster.",
       "author": "Lichborne-AC",
-      "stars": 33
+      "stars": 34
     },
     {
       "name": "Pocket Storage",
@@ -2604,7 +2605,7 @@
       "category": "Quests & leveling",
       "description": "Questie-335: Fork of the WoW Classic quest helper for version 3.3.5a built to work alongside AzerothCore.",
       "author": "Aldori15",
-      "stars": 75
+      "stars": 77
     },
     {
       "name": "Questie-335-Epoch v9.6.0-335",
@@ -3042,6 +3043,19 @@
       "stars": 4
     },
     {
+      "name": "Solo Story Core",
+      "url": "https://github.com/haha2345/SoloStorySuiteV2",
+      "folders": [
+        "SoloStoryCore",
+        "SoloAdventureGuide",
+        "SoloMainQuest"
+      ],
+      "category": "Quests & leveling",
+      "description": "Bilingual WoW 3.3.5a and AzerothCore solo chapter-RPG suite with shared story data, quest tracking, Adventure Guide, and optional native quest markers.",
+      "author": "haha2345",
+      "stars": 3
+    },
+    {
       "name": "Soulstone",
       "url": "https://github.com/pabhoz/Soulstone-WoW-Addon",
       "folders": [
@@ -3237,7 +3251,7 @@
       "category": "Transmog & cosmetics",
       "description": "Transmorpher is a full client-side appearance and morphing suite for World of Warcraft: Wrath of the Lich King 3.3.5a",
       "author": "Kirazul",
-      "stars": 35
+      "stars": 36
     },
     {
       "name": "Tremor Watch",
@@ -3281,7 +3295,7 @@
       "category": "Other",
       "description": "TurboPlates for 3.3.5a WOTLK client",
       "author": "esurm",
-      "stars": 6
+      "stars": 4
     },
     {
       "name": "UltimateLoot",
@@ -3523,7 +3537,7 @@
       "category": "Quests & leveling",
       "description": "An attempt to Remaster ZygorGuides in a more modernized way, while retaining the soul of the addon.",
       "author": "ErebusAres",
-      "stars": 92
+      "stars": 93
     }
   ]
 }
