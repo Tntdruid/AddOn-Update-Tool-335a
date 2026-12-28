@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T04:28:18.938Z",
+  "generated": "2026-12-28T04:30:25.193Z",
   "interface": 30300,
   "addons": [
     {
@@ -299,7 +299,7 @@
       "category": "Other",
       "description": "Races: Highmountain, Earthen, Haranir, Skyborne, Vulpera, Centaur, Jinyu, Arakkoa, Darkfallen, Sethrak, Gnoll, Ogre, Sureki, Faceless, Qiraji, Dreadlord, Banshee, Titan, Wretched, Fungarian, Saberon, ",
       "author": "ilusixn",
-      "stars": 10
+      "stars": 11
     },
     {
       "name": "AstronaX 22.0303",
@@ -310,6 +310,23 @@
       "category": "Other",
       "description": "WotLK / WoW 3.3.5a Multi Character Addon Optimization",
       "author": "kantmn",
+      "stars": 3
+    },
+    {
+      "name": "AtlasLoot",
+      "url": "https://github.com/Gescht/AtlasLoot3.3.5a",
+      "folders": [
+        "AtlasLoot",
+        "AtlasLoot_BurningCrusade",
+        "AtlasLoot_Crafting",
+        "AtlasLoot_OriginalWoW",
+        "AtlasLoot_WorldEvents",
+        "AtlasLoot_WrathoftheLichKing",
+        "AtlasLootFu"
+      ],
+      "category": "Bags & inventory",
+      "description": "Atlas Loot for WoW 3.3.5a",
+      "author": "Gescht",
       "stars": 3
     },
     {
@@ -393,6 +410,17 @@
       "description": "Operations and gameplay companion for AzerothCore administrators, Game Masters, and players, with a WoW 3.3.5a addon.",
       "author": "Fersantos1975",
       "stars": 15
+    },
+    {
+      "name": "Azeroth Companion",
+      "url": "https://github.com/Nardo86/azeroth-companion",
+      "folders": [
+        "AzerothCompanion"
+      ],
+      "category": "Boss mods & raiding",
+      "description": "In-game AI chatbot for World of Warcraft (3.3.5a → retail): quest, dungeon & raid help grounded in your live game state, via any OpenAI-compatible endpoint.",
+      "author": "Nardo86",
+      "stars": 3
     },
     {
       "name": "AzerothQuest",
@@ -641,7 +669,7 @@
       "category": "Maps & navigation",
       "description": "A lightweight, high-performance, unified map enhancement addon for World of Warcraft: Wrath of the Lich King (3.3.5a).",
       "author": "Zendevve",
-      "stars": 22
+      "stars": 21
     },
     {
       "name": "Cell",
@@ -652,7 +680,7 @@
       "category": "Unit frames",
       "description": "A World of Warcraft raid frame addon",
       "author": "NoM0Re",
-      "stars": 24
+      "stars": 23
     },
     {
       "name": "Chatter",
@@ -826,7 +854,7 @@
       "category": "Boss mods & raiding",
       "description": "DBM for Warmane (Icecrown, Lordaeron, Frostmourne, Onyxia)",
       "author": "Zidras",
-      "stars": 242
+      "stars": 241
     },
     {
       "name": "Death Recap",
@@ -837,7 +865,7 @@
       "category": "Other",
       "description": "DeathRecap addon for 3.3.5",
       "author": "5Buttons",
-      "stars": 5
+      "stars": 6
     },
     {
       "name": "DefileAlert",
@@ -848,7 +876,7 @@
       "category": "Combat & DPS",
       "description": "Announces the Lich King's Defile target the same frame the server packet arrives - screen flash, center text, sound, raid warning and a whisper to the target. WoW 3.3.5a, no dependencies.",
       "author": "suprepupre",
-      "stars": 11
+      "stars": 12
     },
     {
       "name": "Details! Damage Meter",
@@ -900,7 +928,7 @@
       "category": "Quests & leveling",
       "description": "Immersive quest / gossip / book dialog UI for WoW 3.3.5a (WotLK) — a port of Sxus's DialogUI with dark mode, a book reader, focus mode, auto-advance and more.",
       "author": "ghbset",
-      "stars": 12
+      "stars": 11
     },
     {
       "name": "Dominos",
@@ -968,7 +996,7 @@
       "category": "Interface & UI",
       "description": "Retail-inspired modular UI addon for WoW 3.3.5a (WotLK).",
       "author": "NeticSoul",
-      "stars": 242
+      "stars": 246
     },
     {
       "name": "DragonUI AddOnSkins",
@@ -1057,7 +1085,7 @@
       "category": "Interface & UI",
       "description": "ElvUI for World of Warcraft - Wrath of the Lich King (3.3.5a)",
       "author": "ElvUI-WotLK",
-      "stars": 490
+      "stars": 491
     },
     {
       "name": "ElvUI AddOn Skins",
@@ -1500,7 +1528,7 @@
       "category": "PvP",
       "description": "Lightweight & flex PvP UI for private servers WoW 3.3.5a",
       "author": "FrostAtom",
-      "stars": 10
+      "stars": 11
     },
     {
       "name": "GarbageProtector",
@@ -1523,7 +1551,7 @@
       "category": "Maps & navigation",
       "description": "GatherMate with a pre-filled node database for WotLK 3.3.5a — herbs, ore, fishing pools, and treasure pinned on your map and minimap.",
       "author": "stevemcqueenz",
-      "stars": 16
+      "stars": 18
     },
     {
       "name": "GatherMate2",
@@ -1545,7 +1573,7 @@
       "category": "Other",
       "description": "Helps you quickly and easily judge a player's level of gear. WoW 3.3.5.",
       "author": "Arcitec",
-      "stars": 16
+      "stars": 17
     },
     {
       "name": "German Dude",
@@ -1719,7 +1747,7 @@
       "category": "Interface & UI",
       "description": "Complete UI for WotLK 3.3.5a",
       "author": "helinhof",
-      "stars": 4
+      "stars": 5
     },
     {
       "name": "IdTip",
@@ -1742,6 +1770,17 @@
       "description": "Immersive questing addon for World of Warcraft (WotLK-3.3.5a Backport)",
       "author": "s0h2x",
       "stars": 69
+    },
+    {
+      "name": "Improved Raid Frames",
+      "url": "https://github.com/EvilTactician/ImprovedRaidFrames",
+      "folders": [
+        "ImprovedRaidFrames"
+      ],
+      "category": "Unit frames",
+      "description": "Wow 3.3.5a Addon which Replaces and Improves upon both EnhancedRaidFrames and CompactRaidFrame_HealEx.",
+      "author": "EvilTactician",
+      "stars": 3
     },
     {
       "name": "Instance Spell Collector",
@@ -1807,7 +1846,7 @@
       "category": "Quests & leveling",
       "description": "A World of Warcraft 3.3.5a addon that adds a Gear tab to the Journal Addon (from the mod-forever-journal module), for AzerothCore realms running mod-individual-progression.",
       "author": "EvilTactician",
-      "stars": 4
+      "stars": 5
     },
     {
       "name": "Kader's Raid Utilities",
@@ -1829,7 +1868,7 @@
       "category": "Other",
       "description": "WoTLK collection of addons turned into modules inside a single addon.",
       "author": "bkader",
-      "stars": 62
+      "stars": 61
     },
     {
       "name": "Kui Nameplates",
@@ -1973,7 +2012,7 @@
       "category": "Interface & UI",
       "description": "Lua-side companion for WoW 3.3.5a: garbage collection control, loading-screen event suppression, and shared APIs for addon authors. Works standalone or alongside wow_optimize.",
       "author": "suprepupre",
-      "stars": 57
+      "stars": 58
     },
     {
       "name": "LuxShoulderCam",
@@ -2064,7 +2103,7 @@
       "category": "Boss mods & raiding",
       "description": "Helpful addon for raiders, especially for raid leaders and officers.",
       "author": "ExoJdi",
-      "stars": 20
+      "stars": 21
     },
     {
       "name": "MinimapButtonButton",
@@ -2307,7 +2346,7 @@
       "category": "Bags & inventory",
       "description": "The definitive inventory management addon for WoW 3.3.5a. Features smart categorization, stable sorting, and offline bank access.",
       "author": "Zendevve",
-      "stars": 23
+      "stars": 24
     },
     {
       "name": "OPlates",
@@ -2354,7 +2393,7 @@
       "stars": 6
     },
     {
-      "name": "pfQuest [Arden定制版]",
+      "name": "pfQuest [Arden定制版 Beta]",
       "url": "https://github.com/moshoutegong/pfQuest-CoA-ArdenWoW",
       "folders": [
         "pfQuest"
@@ -2374,7 +2413,7 @@
       "category": "Quests & leveling",
       "description": "pfQuest for WotLK 3.3.5a — quest helper & database browser with a complete Wrath database and a modernized UI. Companion to GW2 UI WotLK Reforged.",
       "author": "stevemcqueenz",
-      "stars": 16
+      "stars": 17
     },
     {
       "name": "PlateBuffs",
@@ -2385,7 +2424,7 @@
       "category": "Other",
       "description": "Backported Addon for WoW 3.3.5a",
       "author": "KhalGH",
-      "stars": 24
+      "stars": 25
     },
     {
       "name": "PlateCastBar",
@@ -2517,7 +2556,7 @@
       "category": "Bags & inventory",
       "description": "Loot Alert Addon 3.3.5",
       "author": "s0h2x",
-      "stars": 46
+      "stars": 45
     },
     {
       "name": "pretty_minimap",
@@ -2597,7 +2636,7 @@
       "stars": 3
     },
     {
-      "name": "Questie-335 v10.1.1-335",
+      "name": "Questie-335 v10.1.3-335",
       "url": "https://github.com/Aldori15/Questie",
       "folders": [
         "Questie-335"
@@ -2605,7 +2644,7 @@
       "category": "Quests & leveling",
       "description": "Questie-335: Fork of the WoW Classic quest helper for version 3.3.5a built to work alongside AzerothCore.",
       "author": "Aldori15",
-      "stars": 77
+      "stars": 80
     },
     {
       "name": "Questie-335-Epoch v9.6.0-335",
@@ -2630,7 +2669,7 @@
       "category": "Quests & leveling",
       "description": "Questie-X quest helper set up for Conquest of Azeroth (Ascension-based 3.3.5a) servers: CoA server detection, CoA cave/sub-zone maps, and a CoA quest database generated from a CoA server's world DB. I",
       "author": "Dandenas",
-      "stars": 5
+      "stars": 6
     },
     {
       "name": "QuestieAzeroth",
@@ -2882,7 +2921,7 @@
       "category": "Interface & UI",
       "description": "Modular UI framework for WoW 3.3.5a",
       "author": "sarych3vlad",
-      "stars": 13
+      "stars": 14
     },
     {
       "name": "Season Pass UI",
@@ -3196,7 +3235,7 @@
       "category": "Professions & economy",
       "description": "TSM v4.14.66 - WotLK 3.3.5a backport. TradeSkillMaster suite for WoW 3.3.5a: auction house scanning, crafting, mailing, groups and more.",
       "author": "Keoo88",
-      "stars": 16
+      "stars": 17
     },
     {
       "name": "Transcriptor",
@@ -3251,7 +3290,7 @@
       "category": "Transmog & cosmetics",
       "description": "Transmorpher is a full client-side appearance and morphing suite for World of Warcraft: Wrath of the Lich King 3.3.5a",
       "author": "Kirazul",
-      "stars": 36
+      "stars": 38
     },
     {
       "name": "Tremor Watch",
@@ -3384,7 +3423,7 @@
       "category": "Combat & DPS",
       "description": "Backs up your WeakAuras every login, so a forced disconnect corrupting SavedVariables cannot wipe your auras. Auto-detects corruption and restores. WoW 3.3.5a.",
       "author": "suprepupre",
-      "stars": 19
+      "stars": 20
     },
     {
       "name": "WeakAuras",
@@ -3482,7 +3521,7 @@
       "category": "Other",
       "description": "Native controller support intended for use with personal Azerothcore WotLK servers",
       "author": "Oddity-git",
-      "stars": 20
+      "stars": 21
     },
     {
       "name": "WowSimsExporter v2.3 WOTLK",
@@ -3537,7 +3576,7 @@
       "category": "Quests & leveling",
       "description": "An attempt to Remaster ZygorGuides in a more modernized way, while retaining the soul of the addon.",
       "author": "ErebusAres",
-      "stars": 93
+      "stars": 94
     }
   ]
 }
